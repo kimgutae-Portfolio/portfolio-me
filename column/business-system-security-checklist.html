@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>業務システム導入前のセキュリティチェックリスト｜KGT</title>
+  <meta name="description" content="中小企業が業務システムを導入する前に確認したい、アクセス権限・データ管理・ログ・バックアップと復旧・公開後の保守を、発注時に使えるチェックリストで解説します。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.gutae.dev/column/business-system-security-checklist.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://www.gutae.dev/column/business-system-security-checklist.html">
+  <meta property="og:title" content="業務システム導入前のセキュリティチェックリスト｜KGT">
+  <meta property="og:description" content="中小企業が業務システムを導入する前に確認したい、アクセス権限・データ管理・ログ・バックアップと復旧・公開後の保守を、発注時に使えるチェックリストで解説します。">
+  <meta property="og:image" content="https://www.gutae.dev/images/services/team-v2.png">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="社内業務システムの画面イメージ">
+  <meta property="article:published_time" content="2026-11-16">
+  <meta property="article:modified_time" content="2026-11-16">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="業務システム導入前のセキュリティチェックリスト｜KGT">
+  <meta name="twitter:description" content="中小企業が業務システムを導入する前に確認したい、アクセス権限・データ管理・ログ・バックアップと復旧・公開後の保守を、発注時に使えるチェックリストで解説します。">
+  <meta name="twitter:image" content="https://www.gutae.dev/images/services/team-v2.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.gutae.dev/column/business-system-security-checklist.html#article",
+      "headline": "業務システム導入前のセキュリティチェックリスト",
+      "description": "中小企業が業務システムを導入する前に確認したい、アクセス権限・データ管理・ログ・バックアップと復旧・公開後の保守を、発注時に使えるチェックリストで解説します。",
+      "inLanguage": "ja",
+      "articleSection": "セキュリティ",
+      "datePublished": "2026-11-16",
+      "dateModified": "2026-11-16",
+      "author": {
+        "@type": "Organization",
+        "name": "KGT",
+        "url": "https://www.gutae.dev/#about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KGT",
+        "url": "https://www.gutae.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.gutae.dev/images/logo-512.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.gutae.dev/column/business-system-security-checklist.html"
+      },
+      "image": [
+        "https://www.gutae.dev/images/services/team-v2.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.gutae.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "コラム",
+          "item": "https://www.gutae.dev/column.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "業務システム導入前のセキュリティチェックリスト",
+          "item": "https://www.gutae.dev/column/business-system-security-checklist.html"
+        }
+      ]
+    }
+  ]
+}</script>
+  <link rel="stylesheet" href="/service.css">
+  <link rel="stylesheet" href="/mobile-contact.css">
+  <link rel="stylesheet" href="/column/column.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="column-page">
+<a class="column-skip" href="#mainContent">本文へ移動</a>
+<nav class="site-nav" aria-label="メインナビゲーション">
+  <a class="logo" href="/" aria-label="KGT ホーム">KGT<span> BUSINESS SYSTEMS</span></a>
+  <div class="nav-right"><ul>
+    <li><a href="/#about">大切にしていること</a></li>
+    <li><a href="/systems.html">システム一覧</a></li>
+    <li><a href="/#faq">よくある質問</a></li>
+    <li><a href="/column.html">コラム</a></li>
+    <li><a href="#columnContact">お問い合わせ</a></li>
+  </ul></div>
+</nav>
+<main id="mainContent">
+  <nav class="column-breadcrumb column-shell" aria-label="パンくず"><ol><li><a href="/">ホーム</a></li><li><a href="/column.html">コラム</a></li><li><span aria-current="page">業務システム導入前のセキュリティチェックリスト</span></li></ol></nav>
+  <article>
+    <header class="article-header">
+      <div class="article-meta"><span class="column-category">セキュリティ</span><time datetime="2026-11-16">2026年11月16日</time><span>執筆：<a href="/#about" rel="author">KGT</a></span></div>
+      <h1>業務システム導入前のセキュリティチェックリスト</h1>
+      <p class="article-intro">顧客情報や請求データを扱う業務システムを導入するなら、必要な機能と一緒に「誰が見られるか」「どこまで戻せるか」「公開後に誰が対応するか」を決めておきましょう。社内の担当者と開発会社が、見積もりの段階から確認できる5つの項目を紹介します。</p>
+      <div class="article-summary"><strong>この記事のポイント</strong><p>「セキュリティ対策あり」という見積書の記載を、役割ごとの権限、残す記録、復旧の目安、保守の分担に分けて確認します。</p></div>
+    </header>
+    <div class="column-shell article-layout">
+      <nav class="article-toc" aria-labelledby="tocTitle">
+        <h2 id="tocTitle">この記事の目次</h2>
+        <ol>
+          <li><a href="#permissions">アカウントと権限を分ける</a></li>
+          <li><a href="#data">保管するデータを絞る</a></li>
+          <li><a href="#logs">確認に使うログを決める</a></li>
+          <li><a href="#restore">バックアップと復旧を試す</a></li>
+          <li><a href="#maintenance">公開後の担当と連絡順を決める</a></li>
+          <li><a href="#checklist">見積もり時に使えるチェックリスト</a></li>
+        </ol>
+      </nav>
+      <div class="article-body">
+        <section class="article-section" id="permissions">
+          <h2>1. アカウントと権限を分ける</h2>
+          <p>「閲覧できるか」に加え、登録・編集・削除・CSV出力を役割ごとに確認します。担当者別のアカウントを用意し、管理者のログインには多要素認証を検討します。退職・異動や委託終了時に誰がアカウントを停止するかも決めておきます。</p>
+          <div class="article-table-wrap" tabindex="0" role="region" aria-label="受注管理の権限表（横にスクロールできます）">
+            <table>
+              <caption>受注管理の権限表の例</caption>
+              <thead><tr><th scope="col">役割</th><th scope="col">画面でできること</th><th scope="col">CSV出力</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">営業担当</th><td>自分の担当先の受注を閲覧・更新する</td><td>不可</td></tr>
+                <tr><th scope="row">経理担当</th><td>全社の請求に必要な受注情報を閲覧する</td><td>請求処理に必要な項目のみ</td></tr>
+                <tr><th scope="row">管理者</th><td>アカウントの追加・停止、権限の変更を行う</td><td>業務データの出力権限は別途付与</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>納品前は、担当外の情報を直接開こうとしてもアクセスできないことや、CSVに許可していない項目が入らないことを、各役割のテストアカウントで確認します。</p>
+        </section>
+        <section class="article-section" id="data">
+          <h2>2. 保管するデータを絞る</h2>
+          <p>顧客名、電話番号、住所などの項目ごとに、利用目的、閲覧できる人、保存先、削除するタイミングを決めます。例えば店舗で受け付ける来店予約では、受付に使わない住所の入力欄を省く方法があります。</p>
+          <p>通知・決済・会計などの外部サービスと連携する場合は、どの項目を送るか、接続の認証情報をどこで管理するか、契約終了時に連携を止められるかまで確認します。開発時の確認には、個人を特定できないサンプルを用意するとやり取りを始めやすくなります。</p>
+        </section>
+        <section class="article-section" id="logs">
+          <h2>3. 確認に使うログを決める</h2>
+          <p>権限の変更、データの削除、顧客情報の一括出力など、問題が起きたときに調べたい操作を挙げます。操作したアカウント、時刻、対象、処理結果を記録し、誰が閲覧できるかと保存期間を決めます。パスワードや接続の認証情報はログに残さない設計にします。</p>
+          <p>導入前に「昨日の顧客情報の出力記録を確認する」など、実際の問いを一つ用意し、担当者が画面上で必要な記録を探せるか試します。</p>
+        </section>
+        <section class="article-section" id="restore">
+          <h2>4. バックアップと復旧を試す</h2>
+          <p>バックアップの対象に、データベースだけでなく添付ファイルや稼働に必要な設定が含まれるか確認します。保存先やアクセス権限を本番環境と分け、想定するトラブルで両方を失うリスクを抑えます。</p>
+          <div class="article-example">
+            <strong>受注データを復元する例</strong>
+            <p>毎日午前2時にバックアップし、午後3時にデータが消えた場合、その朝の状態に戻せても、その後に受け付けた13時間分の注文は確認・再入力が必要になります。</p>
+            <p>「どの時点まで戻せれば業務を続けられるか」と「何時間以内に再開したいか」を別々に決め、テスト環境で復元して受注一覧と添付ファイルを開けるか確かめます。</p>
+          </div>
+        </section>
+        <section class="article-section" id="maintenance">
+          <h2>5. 公開後の担当と連絡順を決める</h2>
+          <p>公開後のアカウント管理、ソフトウェアの更新、通知の確認、障害時の調査と復旧を、社内担当者と開発会社のどちらが行うか決めます。連絡先、対応時間、保守費用に含まれる作業の範囲は、見積書や契約書で確認します。</p>
+          <p>トラブル時に最初に連絡する人と、業務を止めるか判断する人も分けておきましょう。受注が止まったときに電話で受け付ける運用なら、控えの保存先と、復旧後に誰が反映するかまで書いておきます。</p>
+        </section>
+        <section class="article-section" id="checklist">
+          <h2>見積もり時に使えるチェックリスト</h2>
+          <ul>
+            <li>役割ごとに閲覧・編集・出力できる範囲と、退職時の停止手順を決めた。</li>
+            <li>保存する項目・期間・外部に送る情報を決めた。</li>
+            <li>調査に必要な操作ログと、その閲覧担当者を決めた。</li>
+            <li>許容できるデータ損失と停止時間を決め、復元テストを見積もりに含めた。</li>
+            <li>公開後の更新と、トラブル時の連絡・対応の分担を書面にまとめた。</li>
+          </ul>
+          <p>相談には、「扱う主な情報」「使う部署」「止まると困る作業」の3点があると、必要な対策と保守の範囲を整理しやすくなります。</p>
+        </section>
+        <section class="article-section" id="references">
+          <h2>参考資料</h2>
+          <ul class="article-source-list"><li><a href="https://www.ipa.go.jp/security/guide/sme/about.html">IPA：中小企業の情報セキュリティ対策ガイドライン</a><small>バックアップ、クラウドサービスの利用、インシデント対応を検討するための資料です。</small></li></ul>
+        </section>
+        <aside class="article-author" aria-labelledby="authorTitle"><h2 id="authorTitle">この記事を書いた人：KGT</h2><p>大阪府堺市を拠点に、業務システム開発・業務自動化を行っています。在庫・予約・請求・外部サービス連携など、現在の業務に合う仕組みを設計・開発します。<a href="/#about">設計の考え方と開発の流れを見る</a></p></aside>
+        <section class="article-related" aria-labelledby="relatedTitle">
+          <h2 id="relatedTitle">関連するサービス・コラム</h2>
+          <ul>
+            <li><a href="/#security">KGTのセキュリティ設計を見る</a></li>
+            <li><a href="/column/system-development-cost.html">業務システム開発の費用を決める要素と、見積もりの確認ポイント</a></li>
+            <li><a href="/column/line-reservation-automation.html">LINE予約システムの導入前に決める5つの運用ルール</a></li>
+          </ul>
+          <a class="article-back" href="/column.html">コラム一覧へ戻る</a>
+        </section>
+      </div>
+    </div>
+  </article>
+  <section class="column-consult" id="columnContact" aria-labelledby="columnContactTitle"><div class="column-shell column-consult-inner">
+  <div><h2 id="columnContactTitle">業務の整理から、ご相談ください。</h2><p>大阪・堺市を拠点に、オンラインで全国のご相談に対応しています。<br>今の作業と、変えたいことからお聞かせください。ご相談・お見積りは無料です。</p></div>
+  <div><div class="contact-actions"><a class="button button-email" href="mailto:info@gutae.dev?subject=%E3%82%B3%E3%83%A9%E3%83%A0%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9A%E6%A5%AD%E5%8B%99%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AE%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88">メールで無料相談</a><a class="button button-line" href="https://lin.ee/QPi1J5m" target="_blank" rel="noopener">LINEで相談</a></div><a class="column-email" href="mailto:info@gutae.dev?subject=%E3%82%B3%E3%83%A9%E3%83%A0%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9A%E6%A5%AD%E5%8B%99%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AE%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88">info@gutae.dev</a></div>
+</div></section>
+</main>
+<footer class="column-footer"><a href="/">KGT ホーム</a><a href="/systems.html">システム一覧</a><a href="/column.html">コラム一覧</a><p>© 2026 KGT · 大阪府堺市</p></footer>
+<aside class="mobile-contact-cta" aria-label="お問い合わせ"><a class="mobile-contact-email" href="mailto:info@gutae.dev?subject=%E3%82%B3%E3%83%A9%E3%83%A0%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9A%E6%A5%AD%E5%8B%99%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AE%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88">メールで相談</a><a class="mobile-contact-line" href="https://lin.ee/QPi1J5m" target="_blank" rel="noopener">LINEで相談</a></aside>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LINE予約システムの導入前に決める5つの運用ルール｜KGT</title>
+  <meta name="description" content="LINE予約システムの導入前に、予約枠、確定・変更・キャンセル、電話予約との一元管理、通知が届かない場合の対応、試験運用の進め方を整理します。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.gutae.dev/column/line-reservation-automation.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://www.gutae.dev/column/line-reservation-automation.html">
+  <meta property="og:title" content="LINE予約システムの導入前に決める5つの運用ルール｜KGT">
+  <meta property="og:description" content="LINE予約システムの導入前に、予約枠、確定・変更・キャンセル、電話予約との一元管理、通知が届かない場合の対応、試験運用の進め方を整理します。">
+  <meta property="og:image" content="https://www.gutae.dev/images/services/reservation-v2.png">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="予約カレンダーと予約確認画面のイメージ">
+  <meta property="article:published_time" content="2026-11-16">
+  <meta property="article:modified_time" content="2026-11-16">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LINE予約システムの導入前に決める5つの運用ルール｜KGT">
+  <meta name="twitter:description" content="LINE予約システムの導入前に、予約枠、確定・変更・キャンセル、電話予約との一元管理、通知が届かない場合の対応、試験運用の進め方を整理します。">
+  <meta name="twitter:image" content="https://www.gutae.dev/images/services/reservation-v2.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.gutae.dev/column/line-reservation-automation.html#article",
+      "headline": "LINE予約システムの導入前に決める5つの運用ルール",
+      "description": "LINE予約システムの導入前に、予約枠、確定・変更・キャンセル、電話予約との一元管理、通知が届かない場合の対応、試験運用の進め方を整理します。",
+      "inLanguage": "ja",
+      "articleSection": "予約管理",
+      "image": "https://www.gutae.dev/images/services/reservation-v2.png",
+      "datePublished": "2026-11-16",
+      "dateModified": "2026-11-16",
+      "author": {
+        "@type": "Organization",
+        "name": "KGT",
+        "url": "https://www.gutae.dev/#about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KGT",
+        "url": "https://www.gutae.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.gutae.dev/images/logo-512.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.gutae.dev/column/line-reservation-automation.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.gutae.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "コラム",
+          "item": "https://www.gutae.dev/column.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "LINE予約システムの導入前に決める5つの運用ルール",
+          "item": "https://www.gutae.dev/column/line-reservation-automation.html"
+        }
+      ]
+    }
+  ]
+}</script>
+  <link rel="stylesheet" href="/service.css">
+  <link rel="stylesheet" href="/mobile-contact.css">
+  <link rel="stylesheet" href="/column/column.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="column-page">
+<a class="column-skip" href="#mainContent">本文へ移動</a>
+<nav class="site-nav" aria-label="メインナビゲーション">
+  <a class="logo" href="/" aria-label="KGT ホーム">KGT<span> BUSINESS SYSTEMS</span></a>
+  <div class="nav-right"><ul>
+    <li><a href="/#about">大切にしていること</a></li>
+    <li><a href="/systems.html">システム一覧</a></li>
+    <li><a href="/#faq">よくある質問</a></li>
+    <li><a href="/column.html">コラム</a></li>
+    <li><a href="#columnContact">お問い合わせ</a></li>
+  </ul></div>
+</nav>
+<main id="mainContent">
+  <nav class="column-breadcrumb column-shell" aria-label="パンくず"><ol><li><a href="/">ホーム</a></li><li><a href="/column.html">コラム</a></li><li><span aria-current="page">LINE予約システムの導入前に決める5つの運用ルール</span></li></ol></nav>
+  <article>
+    <header class="article-header">
+      <div class="article-meta"><span class="column-category">予約管理</span><time datetime="2026-11-16">2026年11月16日</time><span>執筆：<a href="/#about" rel="author">KGT</a></span></div>
+      <h1>LINE予約システムの導入前に決める5つの運用ルール</h1>
+      <p class="article-intro">LINEで予約を受けられるようにするときは、空き時間の見せ方から、変更・キャンセルを受けた後の処理まで決めておく必要があります。たとえば、電話で受けた予約がLINE側の空き枠に反映されなければ、同じ時間に二組を受け付けることがあります。店舗や少人数のチームが導入前に決めたい、5つの運用ルールを紹介します。</p>
+      <div class="article-summary"><strong>この記事のポイント</strong><p>予約台帳を一つに決め、どの窓口から入った予約も同じ空き枠に反映します。受付と確定を分ける場合は、利用者に今の状態と次の連絡を伝えます。公開前に、同時申込や通知が届かない場面まで試します。</p></div>
+    </header>
+    <div class="column-shell article-layout">
+      <nav class="article-toc" aria-labelledby="tocTitle">
+        <h2 id="tocTitle">この記事の目次</h2>
+        <ol>
+          <li><a href="#availability">予約枠と受付条件</a></li>
+          <li><a href="#confirmation">確定・変更・キャンセル</a></li>
+          <li><a href="#shared-calendar">電話予約と二重予約</a></li>
+          <li><a href="#notification">通知が届かないとき</a></li>
+          <li><a href="#pilot">公開前の試験運用</a></li>
+        </ol>
+      </nav>
+      <div class="article-body">
+        <section class="article-section" id="availability">
+          <h2>1. 予約枠は担当者と設備の空きから決める</h2>
+          <p>メニューごとの所要時間と、準備・片付けにかかる時間を書き出します。そのうえで、担当できるスタッフや必要な部屋・設備を確認します。担当者に空きがあっても、必要な設備が埋まっている時間は受付できません。</p>
+          <div class="article-example"><strong>予約枠の例</strong><p>相談30分と入れ替え10分が必要で、相談室が1室の場合は、10時の予約が入ると次の予約は10時40分以降です。担当者が二人いても、同じ部屋は同時に使えません。</p></div>
+          <p>最終受付時刻、当日の申込締切、休憩・臨時休業で枠を閉じる担当者も決めます。窓口で個別調整するメニューがあるなら、カレンダーでは受付対象を絞り、別の申込方法を案内します。</p>
+          <figure class="article-example">
+            <img src="/images/services/reservation-v2.png" alt="予約カレンダーと予約確認画面のイメージ" width="1536" height="1024" loading="lazy" decoding="async" style="display: block; height: auto;">
+            <figcaption class="screen-disclosure">予約カレンダーと確認画面のイメージです。表示する項目は受付方法に合わせて決めます。</figcaption>
+          </figure>
+        </section>
+        <section class="article-section" id="confirmation">
+          <h2>2. 確定・変更・キャンセルの扱いをそろえる</h2>
+          <p>空き枠を選んだ時点で確定するのか、スタッフの確認を待つのかを決めます。承認が必要な場合は、申込直後に「受付済み・未確定」と表示し、確認の目安と連絡方法を伝えます。未確定の間に枠を押さえる場合は、押さえる期限と、期限が過ぎたときの扱いも決めておきます。</p>
+          <div class="article-table-wrap" tabindex="0" role="region" aria-label="予約の状態と案内内容（横にスクロールできます）">
+            <table>
+              <caption>予約の状態と案内内容</caption>
+              <thead><tr><th scope="col">状態</th><th scope="col">利用者に案内すること</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">受付済み・未確定</th><td>確認の目安と、回答を受け取る方法</td></tr>
+                <tr><th scope="row">確定</th><td>予約番号、日時、内容、変更・キャンセル方法</td></tr>
+                <tr><th scope="row">変更済み</th><td>変更後の日時と内容、変更前の枠が取り消されたこと</td></tr>
+                <tr><th scope="row">キャンセル済み</th><td>対象の予約とキャンセルが完了したこと</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>変更先が確保できなかった場合に元の予約を維持するかも、受付画面とスタッフの手順でそろえます。オンラインで変更できる期限を過ぎた後は、電話などの連絡先と受付時間を案内します。</p>
+        </section>
+        <section class="article-section" id="shared-calendar">
+          <h2>3. 電話予約も同じ台帳に登録して二重予約を防ぐ</h2>
+          <p>電話・店頭・LINEの予約は、同じ台帳で空き枠を確認し、受付した場で反映する運用にします。電話で約束してから後で入力する手順だと、その間にLINEから同じ枠が埋まる可能性があります。</p>
+          <p>画面を開いたときに空いていても、送信までに別の予約が入ることがあります。残り1枠のときは、確定処理で空きの確認と枠の確保を一続きに行い、先に確保できた一件だけを確定させます。取れなかった側には、再送を促す前に空き枠を選び直せる案内を出します。同じ申込の送信ボタンが二度押されたときは、予約が二件作成されず、受付結果を確認できるようにします。</p>
+          <p>通信障害などで台帳を確認できない場合の手順も決めます。たとえば、電話では折り返しの連絡先だけを控え、その場で確定せず、復旧後に空きを確認して連絡します。</p>
+        </section>
+        <section class="article-section" id="notification">
+          <h2>4. 通知が届かない場合の確認方法を用意する</h2>
+          <p>予約の成否は、通知を読んだかどうかで判断せず、予約台帳に記録された状態で確認します。利用者にも予約完了画面で番号と日時を表示し、確認メッセージを見つけられない場合の問い合わせ先を案内します。</p>
+          <p>スタッフ側では、承認待ちの予約や送信エラーが分かる場合の確認を、誰がいつ行うか決めます。連絡手段を切り替える運用が必要なら、利用者に使い道を示したうえで、必要な人からだけ連絡先を受け取ります。台帳の閲覧や出力は、受付・運用で必要な担当者に限定します。</p>
+        </section>
+        <section class="article-section" id="pilot">
+          <h2>5. 一つのメニューや窓口で試験運用する</h2>
+          <p>最初は対象を一つのメニューや拠点に絞り、受付担当者と利用者の両方の立場で試します。正常に予約できることに加え、手作業に戻りやすい場面も事前に確認しましょう。</p>
+          <ul>
+            <li>電話受付とLINEから残り1枠に同時に申し込んでも、確定するのは一件だけ。</li>
+            <li>同じ申込を二度送っても、予約番号や明細が重複しない。</li>
+            <li>日時変更で新しい枠が取れない場合は、決めたルールどおり元の予約を扱える。</li>
+            <li>キャンセル後の空き枠が、再受付の締切やルールに沿って公開される。</li>
+            <li>確認通知が見当たらない利用者から問い合わせが来ても、スタッフが予約状態を案内できる。</li>
+          </ul>
+          <p>導入の相談には、メニューと所要時間の一覧、現在の予約表の見本、変更・キャンセルの手順があると、受付の流れを共有しやすくなります。予約表の見本には架空の氏名や電話番号を使い、現場で起きる例外を一、二件添えておきます。</p>
+        </section>
+        <aside class="article-author" aria-labelledby="authorTitle">
+          <h2 id="authorTitle">この記事を書いた人：KGT</h2>
+          <p>大阪府堺市を拠点に、業務システム開発・業務自動化を行っています。在庫・予約・請求・外部サービス連携など、現在の業務に合う仕組みを設計・開発します。<a href="/#about">設計の考え方と開発の流れを見る</a></p>
+        </aside>
+        <section class="article-related" aria-labelledby="relatedTitle">
+          <h2 id="relatedTitle">関連するサービス・コラム</h2>
+          <ul>
+            <li><a href="/cases/line-reservation.html">LINE連携予約システムの機能例を見る</a></li>
+            <li><a href="/systems.html#reservation">システム一覧で予約管理を見る</a></li>
+            <li><a href="/column/business-system-security-checklist.html">業務システム導入前のセキュリティチェックリスト</a></li>
+            <li><a href="/column/system-development-cost.html">業務システム開発の費用を決める要素と、見積もりの確認ポイント</a></li>
+          </ul>
+          <a class="article-back" href="/column.html">コラム一覧へ戻る</a>
+        </section>
+      </div>
+    </div>
+  </article>
+  <section class="column-consult" id="columnContact" aria-labelledby="columnContactTitle"><div class="column-shell column-consult-inner">
+  <div><h2 id="columnContactTitle">業務の整理から、ご相談ください。</h2><p>大阪・堺市を拠点に、オンラインで全国のご相談に対応しています。<br>今の作業と、変えたいことからお聞かせください。ご相談・お見積りは無料です。</p></div>
+  <div><div class="contact-actions"><a class="button button-email" href="mailto:info@gutae.dev?subject=%E3%82%B3%E3%83%A9%E3%83%A0%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9ALINE%E4%BA%88%E7%B4%84%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%AE%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AB%E6%B1%BA%E3%82%81%E3%82%8B5%E3%81%A4%E3%81%AE%E9%81%8B%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB">メールで無料相談</a><a class="button button-line" href="https://lin.ee/QPi1J5m" target="_blank" rel="noopener">LINEで相談</a></div><a class="column-email" href="mailto:info@gutae.dev?subject=%E3%82%B3%E3%83%A9%E3%83%A0%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9ALINE%E4%BA%88%E7%B4%84%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%AE%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AB%E6%B1%BA%E3%82%81%E3%82%8B5%E3%81%A4%E3%81%AE%E9%81%8B%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB">info@gutae.dev</a></div>
+</div></section>
+</main>
+<footer class="column-footer"><a href="/">KGT ホーム</a><a href="/systems.html">システム一覧</a><a href="/column.html">コラム一覧</a><p>© 2026 KGT · 大阪府堺市</p></footer>
+<aside class="mobile-contact-cta" aria-label="お問い合わせ"><a class="mobile-contact-email" href="mailto:info@gutae.dev?subject=%E3%82%B3%E3%83%A9%E3%83%A0%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9ALINE%E4%BA%88%E7%B4%84%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%AE%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AB%E6%B1%BA%E3%82%81%E3%82%8B5%E3%81%A4%E3%81%AE%E9%81%8B%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB">メールで相談</a><a class="mobile-contact-line" href="https://lin.ee/QPi1J5m" target="_blank" rel="noopener">LINEで相談</a></aside>
+</body>
+</html>
