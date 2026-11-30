@@ -1,29 +1,27 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ko">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>在庫管理システムの開発事例｜入出庫・在庫追跡・レポート自動化｜KGT</title>
-  <meta name="description" content="入出庫管理、リアルタイム在庫追跡、アラート、レポート自動生成を一つにまとめた在庫管理システムの開発事例。大阪・堺市を拠点に全国対応。">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>재고 관리 시스템 개발 사례</title>
+  <meta name="description" content="여러 파일과 담당자에게 흩어진 재고 정보를 한곳에 모았습니다. 입출고 기록, 현재 재고 확인, 부족 알림, 보고서 작성을 같은 시스템에서 처리합니다.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://www.gutae.dev/cases/inventory-management.html">
-  <link rel="stylesheet" href="/cases/case.css"><link rel="icon" href="/favicon.ico">
-  <meta property="og:type" content="article"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://www.gutae.dev/cases/inventory-management.html">
-  <meta property="og:title" content="在庫管理システムの開発事例｜KGT"><meta property="og:description" content="入出庫・在庫追跡・アラート・レポート作成を一元化した業務システムの事例。"><meta property="og:image" content="https://www.gutae.dev/images/services/inventory-v2.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"在庫管理システムの開発事例","description":"入出庫管理、リアルタイム在庫追跡、アラート、レポート自動生成を一元化した開発事例。","inLanguage":"ja","image":"https://www.gutae.dev/images/services/inventory-v2.png","datePublished":"2026-10-13","dateModified":"2026-10-13","author":{"@type":"Organization","name":"KGT","url":"https://www.gutae.dev/"},"mainEntityOfPage":"https://www.gutae.dev/cases/inventory-management.html"}</script>
-<link rel="stylesheet" href="/mobile-contact.css">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="재고 관리 시스템 개발 사례">
+  <meta property="og:description" content="여러 파일과 담당자에게 흩어진 재고 정보를 한곳에 모았습니다. 입출고 기록, 현재 재고 확인, 부족 알림, 보고서 작성을 같은 시스템에서 처리합니다.">
+  <meta property="og:image" content="/images/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="업무에 맞춘 시스템 개발과 업무 자동화">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="재고 관리 시스템 개발 사례">
+  <meta name="twitter:description" content="여러 파일과 담당자에게 흩어진 재고 정보를 한곳에 모았습니다. 입출고 기록, 현재 재고 확인, 부족 알림, 보고서 작성을 같은 시스템에서 처리합니다.">
+  <meta name="twitter:image" content="/images/social-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "재고 관리 시스템 개발 사례", "description": "여러 파일과 담당자에게 흩어진 재고 정보를 한곳에 모았습니다. 입출고 기록, 현재 재고 확인, 부족 알림, 보고서 작성을 같은 시스템에서 처리합니다.", "inLanguage": "ko", "url": "/cases/inventory-management.html", "headline": "재고 관리 시스템 개발 사례", "dateModified": "2026-11-30"}</script>
+  <link rel="stylesheet" href="/cases/case.css">
+  <link rel="stylesheet" href="/mobile-contact.css">
+  <link rel="stylesheet" href="/korean.css">
 </head>
-<body>
-<nav class="nav"><a class="logo" href="/" aria-label="KGT ホーム">K.</a><a class="back" href="/systems.html">システム一覧へ</a></nav>
-<main><header class="hero"><span class="eyebrow">Case Study · Inventory</span><h1>入出庫からレポートまでをまとめる<br>在庫管理システム</h1><p class="lead">複数の場所や担当者に分かれていた在庫情報を一つに集約し、入出庫の記録、在庫状況の確認、アラート、レポート作成までを同じ仕組みで扱えるようにした業務システムです。</p><div class="meta"><span class="tag">在庫管理</span><span class="tag">リアルタイム追跡</span><span class="tag">アラート</span><span class="tag">自動レポート</span></div></header>
-<article class="content"><figure class="case-visual"><img src="/images/services/inventory-v2.png" alt="在庫一覧・入出庫記録・在庫アラートの画面例" width="1536" height="1024"><figcaption>機能説明のために制作した画面イメージ（AI生成）。実際の顧客システムではありません。</figcaption></figure>
-  <section class="section"><h2>解決したかった業務</h2><p>在庫情報を表計算ファイルや手作業で更新すると、入力のタイミングや担当者によって数字がずれやすくなります。また、必要な商品が不足していても確認が遅れたり、集計のたびにデータをまとめ直したりする作業が発生します。</p><div class="flow"><div class="flow-card"><div class="flow-num">01</div><h3>入出庫を記録</h3><p>商品ごとの入庫・出庫履歴を同じ画面で管理します。</p></div><div class="flow-card"><div class="flow-num">02</div><h3>現在庫を確認</h3><p>更新内容を在庫数へ反映し、状況をすぐ確認できます。</p></div><div class="flow-card"><div class="flow-num">03</div><h3>通知・集計</h3><p>在庫アラートと業務レポートを自動で生成します。</p></div></div></section>
-  <section class="section"><h2>実装した主な機能</h2><div class="features"><div class="feature"><h3>入出庫管理</h3><p>数量、日時、対象商品などの履歴を残し、後から確認できるようにします。</p></div><div class="feature"><h3>リアルタイム在庫追跡</h3><p>入力された取引を在庫状況へ反映し、現在の数量を把握しやすくします。</p></div><div class="feature"><h3>在庫アラート</h3><p>設定した条件に応じて不足や確認が必要な商品を知らせます。</p></div><div class="feature"><h3>レポート自動生成</h3><p>日々の記録を集計し、確認用レポートを作成する手間を減らします。</p></div></div><div class="note">業種、商品数、拠点数、既存の管理方法に合わせて、必要な機能だけで小さく始めることも可能です。</div></section>
-  <section class="section"><h2>関連する開発事例</h2><div class="related"><a href="/cases/line-reservation.html">LINE連携予約システム</a><a href="/cases/cross-border-ecommerce.html">越境EC自動出品システム</a></div></section>
-  <section class="section"><h2>導入前に読むコラム</h2><div class="related"><a href="/column/inventory-system-requirements.html">在庫管理システムの導入前に決める5つのこと</a><a href="/column/excel-to-system.html">Excel管理から業務システムへ移行する判断基準と進め方</a></div></section>
-<section class="cta"><h2>在庫管理の手作業を相談しませんか？</h2><p>現在の表計算ファイルや業務フローを確認し、必要な仕組みを一緒に整理します。</p><p class="cta-note">友だち追加は不要です。在庫管理のお困りごとをメールでお聞かせください。</p><div class="cta-actions"><a class="button button-email" href="mailto:info@gutae.dev?subject=%E5%9C%A8%E5%BA%AB%E7%AE%A1%E7%90%86%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%AE%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87">メールで相談する</a><a class="button button-line" href="https://lin.ee/QPi1J5m" target="_blank" rel="noopener">LINEで相談する</a></div></section>
-</article></main><footer>© 2026 KGT · 大阪府堺市</footer>
-<aside class="mobile-contact-cta" aria-label="お問い合わせ">
-  <a class="mobile-contact-email" href="mailto:info@gutae.dev?subject=%E5%9C%A8%E5%BA%AB%E7%AE%A1%E7%90%86%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%AE%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87"><span>メールで相談</span></a>
-  <a class="mobile-contact-line" href="https://lin.ee/QPi1J5m" target="_blank" rel="noopener"><span>LINEで相談</span></a>
-</aside>
-</body></html>
+<body><nav class="nav"><a class="logo" href="/" aria-label="홈">맞춤형 개발</a><a class="back" href="/systems.html">프로젝트 목록</a></nav><main><header class="hero"><span class="eyebrow">개발 사례 · 재고 관리 시스템</span><h1>입출고부터 보고서까지 하나로<br>재고 관리 시스템</h1><p class="lead">여러 파일과 담당자에게 흩어진 재고 정보를 한곳에 모았습니다. 입출고 기록, 현재 재고 확인, 부족 알림, 보고서 작성을 같은 시스템에서 처리합니다.</p><div class="meta"><span class="tag">재고 관리</span><span class="tag">실시간 확인</span><span class="tag">재고 알림</span><span class="tag">자동 보고서</span></div></header><article class="content"><figure class="case-visual"><img src="/images/previews/inventory-ko.svg" alt="재고 관리 시스템 예시 화면" width="1536" height="1024"><figcaption>프로젝트의 비밀유지를 위해 이미지는 AI로 제작한 예시입니다. 실제 고객의 화면이나 데이터는 공개하지 않습니다.</figcaption></figure><section class="section"><h2>개선이 필요했던 업무</h2><p>엑셀이나 수작업으로 재고를 갱신하면 입력 시점이나 담당자에 따라 수량이 달라지기 쉽습니다. 부족한 상품을 늦게 발견하거나, 집계할 때마다 데이터를 다시 모으는 일도 발생합니다.</p><div class="flow"><div class="flow-card"><div class="flow-num">01</div><h3>입출고 기록</h3><p>상품별 입고·출고 이력을 같은 화면에서 관리합니다.</p></div><div class="flow-card"><div class="flow-num">02</div><h3>현재 재고 확인</h3><p>입출고 내용을 수량에 반영해 현황을 바로 확인합니다.</p></div><div class="flow-card"><div class="flow-num">03</div><h3>알림·집계</h3><p>재고 부족 알림과 업무 보고서를 자동으로 생성합니다.</p></div></div></section><section class="section"><h2>주요 개발 기능</h2><div class="features"><div class="feature"><h3>입출고 관리</h3><p>수량, 일시, 대상 상품 등의 이력을 남겨 나중에 확인할 수 있습니다.</p></div><div class="feature"><h3>실시간 재고 확인</h3><p>입력한 거래를 재고에 반영해 현재 수량을 파악하기 쉽게 합니다.</p></div><div class="feature"><h3>재고 알림</h3><p>설정한 조건에 따라 부족하거나 확인이 필요한 상품을 알려 줍니다.</p></div><div class="feature"><h3>보고서 자동 생성</h3><p>매일의 기록을 집계해 확인용 보고서를 만드는 수작업을 줄입니다.</p></div></div><div class="note">업종, 상품 수, 사업장 수, 기존 관리 방식에 맞춰 필요한 기능부터 작게 시작할 수 있습니다.</div></section><section class="section"><h2>관련 개발 사례</h2><div class="related"><a href="/cases/line-reservation.html">예약 시스템</a><a href="/cases/cross-border-ecommerce.html">일본→한국 상품 자동 등록·판매</a></div></section><section class="section"><h2>도입 전에 읽어 볼 칼럼</h2><div class="related"><a href="/column/system-development-cost.html">개발 비용과 견적 확인 방법</a><a href="/column/excel-to-system.html">엑셀에서 업무 시스템으로 전환하는 기준</a></div></section><section class="cta"><h2>반복되는 재고 관리, 함께 정리해 볼까요?</h2><p>현재 사용하는 엑셀과 업무 흐름을 확인하고 필요한 기능을 함께 정리합니다.</p><div class="cta-actions"><a class="button button-email" href="mailto:info@machinowebs.com?subject=%EC%9E%AC%EA%B3%A0%20%EA%B4%80%EB%A6%AC%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B0%9C%EB%B0%9C%20%EC%83%81%EB%8B%B4">이메일 상담하기</a></div></section></article></main><footer class=""><a href="/">홈</a><a href="/systems.html">프로젝트</a><a href="/column.html">칼럼</a><p>© 2026 맞춤형 시스템 개발</p></footer><aside class="mobile-contact-cta" aria-label="문의하기"><a class="mobile-contact-email" href="mailto:info@machinowebs.com?subject=%EC%9E%AC%EA%B3%A0%20%EA%B4%80%EB%A6%AC%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B0%9C%EB%B0%9C%20%EC%83%81%EB%8B%B4">이메일 상담</a></aside></body></html>

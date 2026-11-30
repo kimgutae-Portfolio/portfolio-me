@@ -14,7 +14,7 @@
     filterButtons.forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.filter === category));
     });
-    count.textContent = `${visible}件のシステム`;
+    count.textContent = `${visible}개 프로젝트`;
   }
 
   filterButtons.forEach(button => {

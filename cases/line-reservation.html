@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ko">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>LINE連携予約システムの開発事例｜予約管理・重複防止・通知｜KGT</title>
-  <meta name="description" content="予約受付、重複防止、通知送信、LINEマーケティングをまとめたオンライン予約システムの開発事例。大阪・堺市を拠点に全国対応。">
-  <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://www.gutae.dev/cases/line-reservation.html">
-  <link rel="stylesheet" href="/cases/case.css"><link rel="icon" href="/favicon.ico">
-  <meta property="og:type" content="article"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://www.gutae.dev/cases/line-reservation.html"><meta property="og:title" content="LINE連携予約システムの開発事例｜KGT"><meta property="og:description" content="予約管理・重複防止・通知・LINE活用を一つにまとめた開発事例。"><meta property="og:image" content="https://www.gutae.dev/images/services/reservation-v2.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"LINE連携予約システムの開発事例","description":"予約管理、重複防止、通知送信、LINEマーケティングを統合した開発事例。","inLanguage":"ja","image":"https://www.gutae.dev/images/services/reservation-v2.png","datePublished":"2026-10-13","dateModified":"2026-10-13","author":{"@type":"Organization","name":"KGT","url":"https://www.gutae.dev/"},"mainEntityOfPage":"https://www.gutae.dev/cases/line-reservation.html"}</script>
-<link rel="stylesheet" href="/mobile-contact.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>예약 시스템 개발 사례</title>
+  <meta name="description" content="온라인 예약 접수, 빈 시간 확인, 중복 예약 방지, 알림 발송을 한곳에서 처리합니다. LINE을 활용한 후속 안내와 마케팅 기능도 연결한 예약 플랫폼입니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="예약 시스템 개발 사례">
+  <meta property="og:description" content="온라인 예약 접수, 빈 시간 확인, 중복 예약 방지, 알림 발송을 한곳에서 처리합니다. LINE을 활용한 후속 안내와 마케팅 기능도 연결한 예약 플랫폼입니다.">
+  <meta property="og:image" content="/images/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="업무에 맞춘 시스템 개발과 업무 자동화">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="예약 시스템 개발 사례">
+  <meta name="twitter:description" content="온라인 예약 접수, 빈 시간 확인, 중복 예약 방지, 알림 발송을 한곳에서 처리합니다. LINE을 활용한 후속 안내와 마케팅 기능도 연결한 예약 플랫폼입니다.">
+  <meta name="twitter:image" content="/images/social-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "예약 시스템 개발 사례", "description": "온라인 예약 접수, 빈 시간 확인, 중복 예약 방지, 알림 발송을 한곳에서 처리합니다. LINE을 활용한 후속 안내와 마케팅 기능도 연결한 예약 플랫폼입니다.", "inLanguage": "ko", "url": "/cases/line-reservation.html", "headline": "예약 시스템 개발 사례", "dateModified": "2026-11-30"}</script>
+  <link rel="stylesheet" href="/cases/case.css">
+  <link rel="stylesheet" href="/mobile-contact.css">
+  <link rel="stylesheet" href="/korean.css">
 </head>
-<body><nav class="nav"><a class="logo" href="/" aria-label="KGT ホーム">K.</a><a class="back" href="/systems.html">システム一覧へ</a></nav><main><header class="hero"><span class="eyebrow">Case Study · Reservation</span><h1>受付から通知までをつなぐ<br>LINE連携予約システム</h1><p class="lead">オンラインで予約を受け付け、空き状況の確認、重複予約の防止、通知送信までを一元化。さらにLINEを活用した継続的な案内にも対応した予約プラットフォームです。</p><div class="meta"><span class="tag">予約管理</span><span class="tag">重複防止</span><span class="tag">自動通知</span><span class="tag">LINE連携</span></div></header><article class="content"><figure class="case-visual"><img src="/images/services/reservation-v2.png" alt="予約カレンダーと予約確認画面の例" width="1536" height="1024"><figcaption>機能説明のために制作した画面イメージ（AI生成）。実際の顧客システムではありません。</figcaption></figure>
-<section class="section"><h2>解決したかった業務</h2><p>電話やメッセージで予約を受け付ける運用では、空き状況の確認、予定表への転記、予約者への返信が担当者の作業になります。複数の窓口から連絡が来ると、重複予約や連絡漏れも起こりやすくなります。</p><div class="flow"><div class="flow-card"><div class="flow-num">01</div><h3>オンライン受付</h3><p>利用者が空き枠を確認して予約します。</p></div><div class="flow-card"><div class="flow-num">02</div><h3>予約を一元管理</h3><p>重複を防ぎ、管理画面で予定を確認します。</p></div><div class="flow-card"><div class="flow-num">03</div><h3>通知・案内</h3><p>必要な連絡を送り、LINEで次の案内につなげます。</p></div></div></section>
-<section class="section"><h2>実装した主な機能</h2><div class="features"><div class="feature"><h3>予約受付・管理</h3><p>予約情報とスケジュールを一つの管理画面にまとめます。</p></div><div class="feature"><h3>重複予約の防止</h3><p>利用できない時間帯を制御し、同じ枠への重複登録を防ぎます。</p></div><div class="feature"><h3>通知送信</h3><p>予約内容や必要な案内を利用者へ送れる仕組みを整えます。</p></div><div class="feature"><h3>LINEマーケティング</h3><p>LINEを活用し、予約後の案内や再来店につながる接点を作ります。</p></div></div><div class="note">店舗、教室、相談予約など、予約枠やスタッフ数が異なる業務にも合わせて設計できます。</div></section>
-<section class="section"><h2>関連する開発事例</h2><div class="related"><a href="/cases/inventory-management.html">在庫管理システム</a><a href="/cases/cross-border-ecommerce.html">越境EC自動出品システム</a></div></section>
-<section class="section"><h2>導入前に読むコラム</h2><div class="related"><a href="/column/line-reservation-automation.html">LINE予約システムの導入前に決める5つの運用ルール</a><a href="/column/system-development-cost.html">業務システム開発の費用を決める要素と、見積もりの確認ポイント</a></div></section>
-<section class="cta"><h2>予約対応を効率化しませんか？</h2><p>現在の受付方法と必要な予約ルールから、無理のない構成をご提案します。</p><p class="cta-note">友だち追加なしで、予約システムについてメールからご相談いただけます。</p><div class="cta-actions"><a class="button button-email" href="mailto:info@gutae.dev?subject=%E4%BA%88%E7%B4%84%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%AE%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87">メールで相談する</a><a class="button button-line" href="https://lin.ee/QPi1J5m" target="_blank" rel="noopener">LINEで相談する</a></div></section>
-</article></main><footer>© 2026 KGT · 大阪府堺市</footer><aside class="mobile-contact-cta" aria-label="お問い合わせ">
-  <a class="mobile-contact-email" href="mailto:info@gutae.dev?subject=%E4%BA%88%E7%B4%84%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%AE%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87"><span>メールで相談</span></a>
-  <a class="mobile-contact-line" href="https://lin.ee/QPi1J5m" target="_blank" rel="noopener"><span>LINEで相談</span></a>
-</aside>
-</body></html>
+<body><nav class="nav"><a class="logo" href="/" aria-label="홈">맞춤형 개발</a><a class="back" href="/systems.html">프로젝트 목록</a></nav><main><header class="hero"><span class="eyebrow">개발 사례 · 예약 시스템</span><h1>예약 접수부터 안내까지<br>LINE 연동 예약 시스템</h1><p class="lead">온라인 예약 접수, 빈 시간 확인, 중복 예약 방지, 알림 발송을 한곳에서 처리합니다. LINE을 활용한 후속 안내와 마케팅 기능도 연결한 예약 플랫폼입니다.</p><div class="meta"><span class="tag">예약 관리</span><span class="tag">중복 방지</span><span class="tag">자동 알림</span><span class="tag">LINE 연동</span></div></header><article class="content"><figure class="case-visual"><img src="/images/previews/reservation-ko.svg" alt="예약 시스템 예시 화면" width="1536" height="1024"><figcaption>프로젝트의 비밀유지를 위해 이미지는 AI로 제작한 예시입니다. 실제 고객의 화면이나 데이터는 공개하지 않습니다.</figcaption></figure><section class="section"><h2>개선이 필요했던 업무</h2><p>전화나 메시지로 예약을 받으면 빈 시간 확인, 일정표 입력, 고객 회신을 담당자가 일일이 처리해야 합니다. 여러 창구로 문의가 들어오면 중복 예약이나 안내 누락도 발생하기 쉽습니다.</p><div class="flow"><div class="flow-card"><div class="flow-num">01</div><h3>온라인 접수</h3><p>이용자가 예약 가능한 시간을 확인하고 신청합니다.</p></div><div class="flow-card"><div class="flow-num">02</div><h3>예약 통합 관리</h3><p>중복을 방지하고 관리 화면에서 일정을 확인합니다.</p></div><div class="flow-card"><div class="flow-num">03</div><h3>알림·후속 안내</h3><p>필요한 안내를 발송하고 LINE으로 다음 소식을 전달합니다.</p></div></div></section><section class="section"><h2>주요 개발 기능</h2><div class="features"><div class="feature"><h3>예약 접수·관리</h3><p>예약 정보와 일정을 하나의 관리 화면에 모읍니다.</p></div><div class="feature"><h3>중복 예약 방지</h3><p>이용할 수 없는 시간을 제어하고 같은 시간의 중복 등록을 막습니다.</p></div><div class="feature"><h3>알림 발송</h3><p>예약 내용과 필요한 안내를 이용자에게 전달할 수 있습니다.</p></div><div class="feature"><h3>LINE 마케팅</h3><p>예약 이후의 안내와 재방문을 위한 고객 접점을 연결합니다.</p></div></div><div class="note">매장, 학원, 상담 예약 등 예약 시간과 직원 수가 다른 업무에도 맞춰 설계할 수 있습니다.</div></section><section class="section"><h2>관련 개발 사례</h2><div class="related"><a href="/cases/inventory-management.html">재고 관리 시스템</a><a href="/cases/cross-border-ecommerce.html">일본→한국 상품 자동 등록·판매</a></div></section><section class="section"><h2>도입 전에 읽어 볼 칼럼</h2><div class="related"><a href="/column/system-development-cost.html">개발 비용과 견적 확인 방법</a><a href="/column/excel-to-system.html">엑셀에서 업무 시스템으로 전환하는 기준</a></div></section><section class="cta"><h2>예약 응대에 쓰는 시간을 줄여 보세요.</h2><p>현재의 접수 방식과 예약 규칙을 바탕으로 운영에 맞는 구성을 제안합니다.</p><div class="cta-actions"><a class="button button-email" href="mailto:info@machinowebs.com?subject=%EC%98%88%EC%95%BD%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B0%9C%EB%B0%9C%20%EC%83%81%EB%8B%B4">이메일 상담하기</a></div></section></article></main><footer class=""><a href="/">홈</a><a href="/systems.html">프로젝트</a><a href="/column.html">칼럼</a><p>© 2026 맞춤형 시스템 개발</p></footer><aside class="mobile-contact-cta" aria-label="문의하기"><a class="mobile-contact-email" href="mailto:info@machinowebs.com?subject=%EC%98%88%EC%95%BD%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B0%9C%EB%B0%9C%20%EC%83%81%EB%8B%B4">이메일 상담</a></aside></body></html>

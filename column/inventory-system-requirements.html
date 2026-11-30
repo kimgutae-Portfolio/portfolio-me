@@ -1,149 +1,28 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>在庫管理システムの導入前に決める5つのこと｜KGT</title>
-  <meta name="description" content="在庫管理システムを導入する前に、管理する商品・入出庫の記録・在庫数の定義・担当者の権限・移行方法を整理。業務に合う機能を決めるための確認ポイントを紹介します。">
+  <title>재고 관리 시스템 도입 전에 정할 5가지</title>
+  <meta name="description" content="재고표와 실제 수량이 맞지 않거나 담당자에게 물어야 출고 가능 수량을 알 수 있나요? 화면 기능을 비교하기 전에 사내에서 재고를 어떻게 취급하는지 확인해야 합니다. 제조에 재료를 쓰는 회사와 상품을 매입·판매하는 회사는 필요한 기록이 다릅니다.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://www.gutae.dev/column/inventory-system-requirements.html">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
   <meta property="og:type" content="article">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:url" content="https://www.gutae.dev/column/inventory-system-requirements.html">
-  <meta property="og:title" content="在庫管理システムの導入前に決める5つのこと｜KGT">
-  <meta property="og:description" content="在庫管理システムを導入する前に、管理する商品・入出庫の記録・在庫数の定義・担当者の権限・移行方法を整理。業務に合う機能を決めるための確認ポイントを紹介します。">
-  <meta property="og:image" content="https://www.gutae.dev/images/services/overview-v2.png">
-  <meta property="og:image:width" content="1536">
-  <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="KGTの業務システム開発の画面イメージ">
-  <meta property="article:published_time" content="2026-11-06">
-  <meta property="article:modified_time" content="2026-11-06">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="재고 관리 시스템 도입 전에 정할 5가지">
+  <meta property="og:description" content="재고표와 실제 수량이 맞지 않거나 담당자에게 물어야 출고 가능 수량을 알 수 있나요? 화면 기능을 비교하기 전에 사내에서 재고를 어떻게 취급하는지 확인해야 합니다. 제조에 재료를 쓰는 회사와 상품을 매입·판매하는 회사는 필요한 기록이 다릅니다.">
+  <meta property="og:image" content="/images/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="업무에 맞춘 시스템 개발과 업무 자동화">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="在庫管理システムの導入前に決める5つのこと｜KGT">
-  <meta name="twitter:description" content="在庫管理システムを導入する前に、管理する商品・入出庫の記録・在庫数の定義・担当者の権限・移行方法を整理。業務に合う機能を決めるための確認ポイントを紹介します。">
-  <meta name="twitter:image" content="https://www.gutae.dev/images/services/overview-v2.png">
-  <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "@id": "https://www.gutae.dev/column/inventory-system-requirements.html#article",
-      "headline": "在庫管理システムの導入前に決める5つのこと",
-      "description": "在庫管理システムを導入する前に、管理する商品・入出庫の記録・在庫数の定義・担当者の権限・移行方法を整理。業務に合う機能を決めるための確認ポイントを紹介します。",
-      "inLanguage": "ja",
-      "articleSection": "在庫管理",
-      "datePublished": "2026-11-06",
-      "dateModified": "2026-11-06",
-      "author": {
-        "@type": "Organization",
-        "name": "KGT",
-        "url": "https://www.gutae.dev/#about"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "KGT",
-        "url": "https://www.gutae.dev/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.gutae.dev/images/logo-512.png"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://www.gutae.dev/column/inventory-system-requirements.html"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "ホーム",
-          "item": "https://www.gutae.dev/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "コラム",
-          "item": "https://www.gutae.dev/column.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "在庫管理システムの導入前に決める5つのこと",
-          "item": "https://www.gutae.dev/column/inventory-system-requirements.html"
-        }
-      ]
-    }
-  ]
-}</script>
+  <meta name="twitter:title" content="재고 관리 시스템 도입 전에 정할 5가지">
+  <meta name="twitter:description" content="재고표와 실제 수량이 맞지 않거나 담당자에게 물어야 출고 가능 수량을 알 수 있나요? 화면 기능을 비교하기 전에 사내에서 재고를 어떻게 취급하는지 확인해야 합니다. 제조에 재료를 쓰는 회사와 상품을 매입·판매하는 회사는 필요한 기록이 다릅니다.">
+  <meta name="twitter:image" content="/images/social-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "재고 관리 시스템 도입 전에 정할 5가지", "description": "재고표와 실제 수량이 맞지 않거나 담당자에게 물어야 출고 가능 수량을 알 수 있나요? 화면 기능을 비교하기 전에 사내에서 재고를 어떻게 취급하는지 확인해야 합니다. 제조에 재료를 쓰는 회사와 상품을 매입·판매하는 회사는 필요한 기록이 다릅니다.", "inLanguage": "ko", "url": "/column/inventory-system-requirements.html", "headline": "재고 관리 시스템 도입 전에 정할 5가지", "dateModified": "2026-11-30"}</script>
   <link rel="stylesheet" href="/service.css">
   <link rel="stylesheet" href="/mobile-contact.css">
   <link rel="stylesheet" href="/column/column.css">
-  <script defer src="/_vercel/insights/script.js"></script>
+  <link rel="stylesheet" href="/korean.css">
 </head>
-<body class="column-page">
-<a class="column-skip" href="#mainContent">本文へ移動</a>
-<nav class="site-nav" aria-label="メインナビゲーション">
-  <a class="logo" href="/" aria-label="KGT ホーム">KGT<span> BUSINESS SYSTEMS</span></a>
-  <div class="nav-right"><ul>
-    <li><a href="/#about">大切にしていること</a></li>
-    <li><a href="/systems.html">システム一覧</a></li>
-    <li><a href="/#faq">よくある質問</a></li>
-    <li><a href="/column.html">コラム</a></li>
-    <li><a href="#columnContact">お問い合わせ</a></li>
-  </ul></div>
-</nav>
-<main id="mainContent">
-  <nav class="column-breadcrumb column-shell" aria-label="パンくず"><ol><li><a href="/">ホーム</a></li><li><a href="/column.html">コラム</a></li><li><span aria-current="page">在庫管理システムの導入前に決める5つのこと</span></li></ol></nav>
-  <article>
-    <header class="article-header">
-      <div class="article-meta"><span class="column-category">在庫管理</span><time datetime="2026-11-06">2026年11月6日</time><span>執筆：<a href="/#about" rel="author">KGT</a></span></div>
-      <h1>在庫管理システムの導入前に決める5つのこと</h1>
-      <p class="article-intro">「在庫表と現物の数が合わない」「担当者に聞かないと出荷できる数が分からない」。こうした課題を整理するには、画面の機能を比べる前に、社内で在庫をどう扱っているかを確認することが大切です。同じ在庫管理でも、材料を製造に使う会社と、仕入れた商品を販売する会社では必要な記録が異なります。開発や導入の相談前に決めておきたい5つの項目を紹介します。</p>
-      <div class="article-summary"><strong>この記事のポイント</strong><p>機能を選ぶ前に、対象・記録する時点・在庫数の意味・担当者・移行方法を決めます。現場の運用と数字の定義をそろえることから始めます。</p></div>
-    </header>
-    <div class="column-shell article-layout">
-      <nav class="article-toc" aria-labelledby="tocTitle"><h2 id="tocTitle">この記事の目次</h2><ol><li><a href="#scope">1. 何を、どこまで管理するか</a></li>
-<li><a href="#record-timing">2. 入出庫を記録するタイミングをそろえる</a></li>
-<li><a href="#available-stock">3. 「現在庫」と「出荷できる数」を区別する</a></li>
-<li><a href="#roles">4. 誰が入力・修正・確認するか</a></li>
-<li><a href="#migration">5. 移行日と、使い始めるための確認項目を決める</a></li>
-<li><a href="#prepare">最初の相談に用意しておきたいもの</a></li></ol></nav>
-      <div class="article-body">
-<section class="article-section" id="scope"><h2>1. 何を、どこまで管理するか</h2>
-<p>まず、対象を材料・仕掛品・完成品・備品などに分けます。最初から全てを扱う必要はありません。「第1倉庫の完成品だけ」など、困っている範囲を具体的に決めると、必要な画面や入力項目を整理できます。</p><p>商品を識別する品番、保管場所、数量の単位もそろえます。同じ材料が「1箱」と「10個」で登録される場合は、単位の換算ルールが必要です。ロットや使用期限を追う必要がある商品は、どの場面でその情報を入力・確認するかまで決めておきます。</p>
-</section>
-<section class="article-section" id="record-timing"><h2>2. 入出庫を記録するタイミングをそろえる</h2>
-<p>在庫数を更新する基準が人によって違うと、システムを導入しても差異の原因が残ります。「発注した時」なのか「現物を受け入れた時」なのかを、作業ごとに合わせます。</p><div class="article-table-wrap" tabindex="0" role="region" aria-label="入出庫の運用を整理する確認表（横にスクロールできます）"><table><caption>入出庫の運用を整理する確認表</caption><thead><tr><th scope="col">作業</th><th scope="col">決めておくこと</th></tr></thead><tbody><tr><th scope="row">入庫</th><td>検品前後のどちらで登録するか、不足・不良品をどう扱うか</td></tr><tr><th scope="row">出庫</th><td>出荷・製造使用・貸出などの理由と、記録する担当者</td></tr><tr><th scope="row">返品・移動</th><td>戻り先の場所、再利用できる状態か、移動中の扱い</td></tr><tr><th scope="row">棚卸調整</th><td>差異を確認する人、調整理由と承認の要否</td></tr></tbody></table></div><p>作業日時と登録日時を分けて残すかも確認します。後から入力した記録を調べる際に、実際の作業と入力の順序を把握しやすくなります。</p>
-</section>
-<section class="article-section" id="available-stock"><h2>3. 「現在庫」と「出荷できる数」を区別する</h2>
-<p>倉庫にある数が、そのまま新しい注文に使える数とは限りません。受注済みの商品、不良品、検査待ちなどを含めるかで、表示すべき数字が変わります。</p><div class="article-example"><strong>在庫の表示を分ける例</strong><p>現物100個のうち20個を既存の注文に確保している場合、「現在庫100個」「引当済み20個」「利用可能80個」と分ける方法があります。</p><p>これは一つの例です。検査待ち・不良品などの扱いも含め、会社ごとの出荷の流れに合わせて定義します。</p></div><p>「最低在庫を下回ったら通知したい」という場合も、判定に現在庫と利用可能数のどちらを使うか、誰に通知するか、確認後にどう発注するかまで整理すると運用につながります。</p>
-</section>
-<section class="article-section" id="roles"><h2>4. 誰が入力・修正・確認するか</h2>
-<p>入力する人、在庫を見る人、品番を追加する人、棚卸差異を承認する人を分けて考えます。協力会社にも見せる場合は、対象の商品や拠点をどこまで共有するかを決めます。</p><p>誤入力に備え、訂正前後の内容・日時・担当者・理由を確認できる仕組みも検討します。バックアップの取得だけでなく、復元を依頼する窓口や、どの時点まで戻せるかも運用開始前に確認しましょう。</p>
-</section>
-<section class="article-section" id="migration"><h2>5. 移行日と、使い始めるための確認項目を決める</h2>
-<p>Excelや既存システムから移す際は、重複した品番、使っていない商品、単位や保管場所の表記ゆれを先に整理します。過去の記録を全件移すか、現在庫と必要な期間の履歴だけにするかでも作業量が変わります。</p><p>切り替え時には基準日時を決め、現物と移行後の数を照合します。日常業務に沿った確認表を用意しておくと、現場と開発担当者の判断がそろいます。</p><ul><li>入庫した数量が、正しい商品・保管場所に反映される。</li><li>出庫後の残数と、利用可能な数量が想定どおりになる。</li><li>返品・移動・棚卸差異を、理由と担当者を含めて記録できる。</li><li>権限のない担当者は変更できず、許可された範囲を確認できる。</li></ul><p>現場で端末を使う場合は、画面の見やすさ、通信環境、手袋での操作、バーコードの読み取り方法も実物で確かめます。少数の商品や一つの拠点で試し、運用上の問題を確認してから対象を広げる進め方もあります。</p>
-</section>
-<section class="article-section" id="prepare"><h2>最初の相談に用意しておきたいもの</h2>
-<p>現在の在庫表、代表的な入出庫の記録、困っている作業の例があると、必要な機能を整理しやすくなります。実データをそのまま渡す必要はなく、取引先名や金額などを置き換えたサンプルでも相談できます。</p><p>KGTでは、入出庫・在庫確認・アラート・レポートなど、業務に必要な範囲を一緒に整理します。既存の表計算や販売管理との関係も確認しながら、使い始める範囲を考えます。</p>
-</section>
-        <section class="article-section" id="references"><h2>参考資料</h2><ul class="article-source-list"><li><a href="https://www.ipa.go.jp/security/guide/sme/about.html">IPA：中小企業の情報セキュリティ対策ガイドライン</a><small>権限・バックアップなどの運用設計を考えるための参考資料です。</small></li></ul></section>
-        <aside class="article-author" aria-labelledby="authorTitle"><h2 id="authorTitle">この記事を書いた人：KGT</h2><p>大阪府堺市を拠点に、業務システム開発・業務自動化を行っています。在庫・予約・請求・外部サービス連携など、現在の業務に合う仕組みを設計・開発します。<a href="/#about">設計の考え方と開発の流れを見る</a></p></aside>
-        <section class="article-related" aria-labelledby="relatedTitle"><h2 id="relatedTitle">関連するサービス・コラム</h2><ul><li><a href="/cases/inventory-management.html">在庫管理システムの機能例を見る</a></li><li><a href="/systems.html#inventory">システム一覧で在庫管理を見る</a></li><li><a href="/column/excel-to-system.html">Excel管理から業務システムへ移行する判断基準と進め方</a></li><li><a href="/column/system-development-cost.html">業務システム開発の費用を決める要素と、見積もりの確認ポイント</a></li></ul><a class="article-back" href="/column.html">コラム一覧へ戻る</a></section>
-      </div>
-    </div>
-  </article>
-  <section class="column-consult" id="columnContact" aria-labelledby="columnContactTitle"><div class="column-shell column-consult-inner">
-  <div><h2 id="columnContactTitle">業務の整理から、ご相談ください。</h2><p>大阪・堺市を拠点に、オンラインで全国のご相談に対応しています。<br>今の作業と、変えたいことからお聞かせください。ご相談・お見積りは無料です。</p></div>
-  <div><div class="contact-actions"><a class="button button-email" href="mailto:info@gutae.dev?subject=%E3%82%B3%E3%83%A9%E3%83%A0%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9A%E5%9C%A8%E5%BA%AB%E7%AE%A1%E7%90%86%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%AE%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AB%E6%B1%BA%E3%82%81%E3%82%8B5%E3%81%A4%E3%81%AE%E3%81%93%E3%81%A8">メールで無料相談</a><a class="button button-line" href="https://lin.ee/QPi1J5m" target="_blank" rel="noopener">LINEで相談</a></div><a class="column-email" href="mailto:info@gutae.dev?subject=%E3%82%B3%E3%83%A9%E3%83%A0%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9A%E5%9C%A8%E5%BA%AB%E7%AE%A1%E7%90%86%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%AE%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AB%E6%B1%BA%E3%82%81%E3%82%8B5%E3%81%A4%E3%81%AE%E3%81%93%E3%81%A8">info@gutae.dev</a></div>
-</div></section>
-</main>
-<footer class="column-footer"><a href="/">KGT ホーム</a><a href="/systems.html">システム一覧</a><a href="/column.html">コラム一覧</a><p>© 2026 KGT · 大阪府堺市</p></footer>
-<aside class="mobile-contact-cta" aria-label="お問い合わせ"><a class="mobile-contact-email" href="mailto:info@gutae.dev?subject=%E3%82%B3%E3%83%A9%E3%83%A0%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9A%E5%9C%A8%E5%BA%AB%E7%AE%A1%E7%90%86%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%AE%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AB%E6%B1%BA%E3%82%81%E3%82%8B5%E3%81%A4%E3%81%AE%E3%81%93%E3%81%A8">メールで相談</a><a class="mobile-contact-line" href="https://lin.ee/QPi1J5m" target="_blank" rel="noopener">LINEで相談</a></aside>
-</body>
-</html>
+<body class="column-page"><a class="column-skip" href="#mainContent">본문으로 이동</a><nav class="site-nav" aria-label="주 메뉴"><a class="logo" href="/" aria-label="홈">맞춤형 개발</a><div class="nav-right"><ul><li><a href="/#about">개발 원칙</a></li><li><a href="/systems.html">프로젝트</a></li><li><a href="/#faq">자주 묻는 질문</a></li><li><a href="/column.html">칼럼</a></li><li><a href="#columnContact">문의하기</a></li></ul></div></nav><main id="mainContent"><nav class="column-breadcrumb column-shell" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/column.html">칼럼</a></li><li><span aria-current="page">재고 관리 시스템 도입 전에 정할 5가지</span></li></ol></nav><article><header class="article-header"><div class="article-meta"><span class="column-category">재고 관리</span><time datetime="2026-11-06">2026.11.06</time></div><h1>재고 관리 시스템 도입 전에 정할 5가지</h1><p class="article-intro">재고표와 실제 수량이 맞지 않거나 담당자에게 물어야 출고 가능 수량을 알 수 있나요? 화면 기능을 비교하기 전에 사내에서 재고를 어떻게 취급하는지 확인해야 합니다. 제조에 재료를 쓰는 회사와 상품을 매입·판매하는 회사는 필요한 기록이 다릅니다.</p><div class="article-summary"><strong>핵심 내용</strong><p>관리 대상, 기록 시점, 수량의 의미, 담당자, 전환 방법을 먼저 정합니다. 현장의 운영 방식과 숫자의 정의를 맞추는 것부터 시작하세요.</p></div></header><div class="column-shell article-layout"><nav class="article-toc" aria-labelledby="tocTitle"><h2 id="tocTitle">목차</h2><ol><li><a href="#scope">1. 무엇을 어디까지 관리할지 정합니다</a></li><li><a href="#timing">2. 입출고 기록 시점을 맞춥니다</a></li><li><a href="#quantity">3. 현재 수량과 출고 가능 수량을 구분합니다</a></li><li><a href="#people">4. 입력·수정·확인 담당자를 정합니다</a></li><li><a href="#migration">5. 전환 날짜와 사용 전 확인 항목을 정합니다</a></li><li><a href="#consultation">상담 전에 준비하면 좋은 자료</a></li></ol></nav><div class="article-body"><section class="article-section" id="scope"><h2>1. 무엇을 어디까지 관리할지 정합니다</h2><p>원재료, 반제품, 완제품, 비품 등 대상을 나눕니다. 처음부터 전부 관리할 필요는 없습니다. 제1창고의 완제품처럼 범위를 구체화하면 화면과 입력 항목을 정리하기 쉽습니다.</p><p>상품 코드, 보관 위치, 수량 단위도 통일합니다. 같은 재료를 한 상자와 10개로 등록한다면 환산 규칙이 필요합니다. 로트와 유효 기간을 추적해야 한다면 언제 입력·확인할지도 정합니다.</p></section><section class="article-section" id="timing"><h2>2. 입출고 기록 시점을 맞춥니다</h2><p>수량을 갱신하는 기준이 다르면 시스템을 도입해도 차이가 생깁니다. 주문한 시점인지, 실제 물건을 인수한 시점인지 작업별로 통일합니다.</p><div class="article-table-wrap" tabindex="0" role="region" aria-label="작업별로 정할 기준 · 가로로 스크롤할 수 있습니다"><table><caption>작업별로 정할 기준</caption><thead><tr><th scope="col">작업</th><th scope="col">정할 내용</th></tr></thead><tbody><tr><th scope="row">입고</th><td>검수 전·후 등록 시점과 부족·불량품 처리</td></tr><tr><th scope="row">출고</th><td>판매·제조 투입·대여 등 사유와 기록 담당자</td></tr><tr><th scope="row">반품·이동</th><td>돌아갈 위치, 재사용 가능 여부, 이동 중 상태</td></tr><tr><th scope="row">재고 실사 조정</th><td>차이 확인 담당자, 조정 사유, 승인 필요 여부</td></tr></tbody></table></div><p>잘못 입력했을 때 수정 전후 내용, 일시, 담당자, 사유를 확인하는 방법도 검토합니다. 백업 여부뿐 아니라 복원 요청 창구와 복원 가능한 시점도 확인합니다.</p></section><section class="article-section" id="quantity"><h2>3. 현재 수량과 출고 가능 수량을 구분합니다</h2><div class="article-example"><strong>재고 표시 예시</strong><p>실물 100개 중 20개를 기존 주문에 배정했다면 현재 재고 100개, 배정 20개, 사용 가능 80개로 나누어 표시할 수 있습니다.</p><p>검사 대기나 불량품을 포함할지도 회사의 출고 흐름에 맞춰 정의합니다.</p></div><p>최소 재고 미만 알림도 현재 수량과 사용 가능 수량 중 무엇을 기준으로 할지, 누가 받고 확인 후 어떻게 발주할지까지 정해야 실제 운영으로 이어집니다.</p></section><section class="article-section" id="people"><h2>4. 입력·수정·확인 담당자를 정합니다</h2><p>담당자별로 조회, 등록, 수정, 승인, 내보내기 권한을 나눕니다. 현장 직원, 관리 책임자, 외부 창고가 같은 정보를 볼 필요는 없습니다. 대체 담당자와 인수인계 방법도 정해 둡니다.</p><p>현장에서 기기를 쓴다면 가독성, 통신 환경, 장갑을 낀 조작, 바코드 읽기 방법을 실제로 확인합니다. 일부 상품이나 한 사업장에서 시험한 뒤 범위를 넓힐 수 있습니다.</p></section><section class="article-section" id="migration"><h2>5. 전환 날짜와 사용 전 확인 항목을 정합니다</h2><p>엑셀이나 기존 시스템의 중복 상품 코드, 사용하지 않는 상품, 단위·위치 표기를 먼저 정리합니다. 모든 과거 기록을 옮길지 현재 수량과 필요한 기간의 이력만 옮길지에 따라 작업량이 달라집니다.</p><p>전환 기준 시각을 정하고 실물과 이전 후 수량을 대조합니다. 새 시스템을 기준으로 삼을 날짜, 기존 표를 읽기 전용으로 바꿀 시점, 문제 발생 시 판단 담당자를 공유하고 원본도 보관합니다.</p><ul><li>출고 후 현재 수량과 사용 가능 수량이 예상대로 바뀌는가?</li><li>반품·이동·실사 차이를 사유·담당자와 함께 기록할 수 있는가?</li><li>권한 없는 담당자의 변경을 막고 허용 범위만 보여 주는가?</li><li>취소, 수량 수정, 과거 날짜 입력 같은 예외도 처리되는가?</li></ul></section><section class="article-section" id="consultation"><h2>상담 전에 준비하면 좋은 자료</h2><p>현재 재고표, 대표적인 입출고 기록, 불편한 작업의 예가 있으면 필요한 기능을 정리하기 쉽습니다. 실제 거래처명이나 금액은 바꾼 샘플로 상담하셔도 됩니다.</p><p>입출고·재고 확인·알림·보고서 중 필요한 범위를 함께 정리합니다. 기존 엑셀과 판매 관리의 관계도 확인해 처음 사용할 기능부터 결정합니다.</p></section><section class="article-section" id="references"><h2>참고 자료</h2><ul class="article-source-list"><li><a href="https://www.ipa.go.jp/security/guide/sme/about.html" target="_blank" rel="noopener">일본 IPA: 중소기업 정보 보안 대책 가이드라인</a><small>권한과 백업 등 운영 설계를 검토할 때 참고할 수 있는 일본어 자료입니다.</small></li></ul></section><section class="article-related" aria-labelledby="relatedTitle"><h2 id="relatedTitle">함께 읽어 볼 내용</h2><ul><li><a href="/column/business-system-security-checklist.html">업무 시스템 도입 전 보안 점검표</a></li><li><a href="/column/line-reservation-automation.html">LINE 예약 시스템 도입 전에 정할 5가지 운영 규칙</a></li><li><a href="/column/excel-to-system.html">엑셀 관리에서 업무 시스템으로 전환하는 기준과 절차</a></li><li><a href="/column/system-development-cost.html">업무 시스템 개발 비용과 견적 확인 방법</a></li><li><a href="/systems.html">업무별 프로젝트 보기</a></li></ul><a class="article-back" href="/column.html">칼럼 목록으로 돌아가기</a></section></div></div></article><section class="column-consult" id="columnContact" aria-labelledby="columnContactTitle"><div class="column-shell column-consult-inner"><div><h2 id="columnContactTitle">지금의 업무부터 이야기해 주세요.</h2><p>온라인으로 편하게 상담하실 수 있습니다.<br>현재의 작업과 개선하고 싶은 부분을 알려 주세요. 상담과 견적은 무료입니다.</p></div><div><div class="contact-actions"><a class="button button-email" href="mailto:info@machinowebs.com?subject=%EB%A7%9E%EC%B6%A4%ED%98%95%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B0%9C%EB%B0%9C%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%20%EB%B0%8F%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">이메일 무료 상담</a></div><a class="column-email" href="mailto:info@machinowebs.com">info@machinowebs.com</a></div></div></section></main><footer class="column-footer"><a href="/">홈</a><a href="/systems.html">프로젝트</a><a href="/column.html">칼럼</a><p>© 2026 맞춤형 시스템 개발</p></footer><aside class="mobile-contact-cta" aria-label="문의하기"><a class="mobile-contact-email" href="mailto:info@machinowebs.com?subject=%EC%B9%BC%EB%9F%BC%20%EA%B4%80%EB%A0%A8%20%EC%83%81%EB%8B%B4%3A%20%EC%9E%AC%EA%B3%A0%20%EA%B4%80%EB%A6%AC%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EB%8F%84%EC%9E%85%20%EC%A0%84%EC%97%90%20%EC%A0%95%ED%95%A0%205%EA%B0%80%EC%A7%80">이메일 상담</a></aside></body></html>

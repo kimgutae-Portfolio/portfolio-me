@@ -1,201 +1,28 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>業務システム導入前のセキュリティチェックリスト｜KGT</title>
-  <meta name="description" content="中小企業が業務システムを導入する前に確認したい、アクセス権限・データ管理・ログ・バックアップと復旧・公開後の保守を、発注時に使えるチェックリストで解説します。">
+  <title>업무 시스템 도입 전 보안 점검표</title>
+  <meta name="description" content="고객 정보와 청구 데이터를 다루는 시스템을 도입한다면 필요한 기능과 함께 누가 조회할 수 있는지, 어디까지 복구할 수 있는지, 도입 후 누가 대응할지도 정해야 합니다. 사내 담당자와 개발사가 견적 단계부터 확인할 5가지 항목을 소개합니다.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://www.gutae.dev/column/business-system-security-checklist.html">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
   <meta property="og:type" content="article">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:url" content="https://www.gutae.dev/column/business-system-security-checklist.html">
-  <meta property="og:title" content="業務システム導入前のセキュリティチェックリスト｜KGT">
-  <meta property="og:description" content="中小企業が業務システムを導入する前に確認したい、アクセス権限・データ管理・ログ・バックアップと復旧・公開後の保守を、発注時に使えるチェックリストで解説します。">
-  <meta property="og:image" content="https://www.gutae.dev/images/services/team-v2.png">
-  <meta property="og:image:width" content="1536">
-  <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="社内業務システムの画面イメージ">
-  <meta property="article:published_time" content="2026-11-16">
-  <meta property="article:modified_time" content="2026-11-16">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="업무 시스템 도입 전 보안 점검표">
+  <meta property="og:description" content="고객 정보와 청구 데이터를 다루는 시스템을 도입한다면 필요한 기능과 함께 누가 조회할 수 있는지, 어디까지 복구할 수 있는지, 도입 후 누가 대응할지도 정해야 합니다. 사내 담당자와 개발사가 견적 단계부터 확인할 5가지 항목을 소개합니다.">
+  <meta property="og:image" content="/images/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="업무에 맞춘 시스템 개발과 업무 자동화">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="業務システム導入前のセキュリティチェックリスト｜KGT">
-  <meta name="twitter:description" content="中小企業が業務システムを導入する前に確認したい、アクセス権限・データ管理・ログ・バックアップと復旧・公開後の保守を、発注時に使えるチェックリストで解説します。">
-  <meta name="twitter:image" content="https://www.gutae.dev/images/services/team-v2.png">
-  <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "@id": "https://www.gutae.dev/column/business-system-security-checklist.html#article",
-      "headline": "業務システム導入前のセキュリティチェックリスト",
-      "description": "中小企業が業務システムを導入する前に確認したい、アクセス権限・データ管理・ログ・バックアップと復旧・公開後の保守を、発注時に使えるチェックリストで解説します。",
-      "inLanguage": "ja",
-      "articleSection": "セキュリティ",
-      "datePublished": "2026-11-16",
-      "dateModified": "2026-11-16",
-      "author": {
-        "@type": "Organization",
-        "name": "KGT",
-        "url": "https://www.gutae.dev/#about"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "KGT",
-        "url": "https://www.gutae.dev/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.gutae.dev/images/logo-512.png"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://www.gutae.dev/column/business-system-security-checklist.html"
-      },
-      "image": [
-        "https://www.gutae.dev/images/services/team-v2.png"
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "ホーム",
-          "item": "https://www.gutae.dev/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "コラム",
-          "item": "https://www.gutae.dev/column.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "業務システム導入前のセキュリティチェックリスト",
-          "item": "https://www.gutae.dev/column/business-system-security-checklist.html"
-        }
-      ]
-    }
-  ]
-}</script>
+  <meta name="twitter:title" content="업무 시스템 도입 전 보안 점검표">
+  <meta name="twitter:description" content="고객 정보와 청구 데이터를 다루는 시스템을 도입한다면 필요한 기능과 함께 누가 조회할 수 있는지, 어디까지 복구할 수 있는지, 도입 후 누가 대응할지도 정해야 합니다. 사내 담당자와 개발사가 견적 단계부터 확인할 5가지 항목을 소개합니다.">
+  <meta name="twitter:image" content="/images/social-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "업무 시스템 도입 전 보안 점검표", "description": "고객 정보와 청구 데이터를 다루는 시스템을 도입한다면 필요한 기능과 함께 누가 조회할 수 있는지, 어디까지 복구할 수 있는지, 도입 후 누가 대응할지도 정해야 합니다. 사내 담당자와 개발사가 견적 단계부터 확인할 5가지 항목을 소개합니다.", "inLanguage": "ko", "url": "/column/business-system-security-checklist.html", "headline": "업무 시스템 도입 전 보안 점검표", "dateModified": "2026-11-30"}</script>
   <link rel="stylesheet" href="/service.css">
   <link rel="stylesheet" href="/mobile-contact.css">
   <link rel="stylesheet" href="/column/column.css">
-  <script defer src="/_vercel/insights/script.js"></script>
+  <link rel="stylesheet" href="/korean.css">
 </head>
-<body class="column-page">
-<a class="column-skip" href="#mainContent">本文へ移動</a>
-<nav class="site-nav" aria-label="メインナビゲーション">
-  <a class="logo" href="/" aria-label="KGT ホーム">KGT<span> BUSINESS SYSTEMS</span></a>
-  <div class="nav-right"><ul>
-    <li><a href="/#about">大切にしていること</a></li>
-    <li><a href="/systems.html">システム一覧</a></li>
-    <li><a href="/#faq">よくある質問</a></li>
-    <li><a href="/column.html">コラム</a></li>
-    <li><a href="#columnContact">お問い合わせ</a></li>
-  </ul></div>
-</nav>
-<main id="mainContent">
-  <nav class="column-breadcrumb column-shell" aria-label="パンくず"><ol><li><a href="/">ホーム</a></li><li><a href="/column.html">コラム</a></li><li><span aria-current="page">業務システム導入前のセキュリティチェックリスト</span></li></ol></nav>
-  <article>
-    <header class="article-header">
-      <div class="article-meta"><span class="column-category">セキュリティ</span><time datetime="2026-11-16">2026年11月16日</time><span>執筆：<a href="/#about" rel="author">KGT</a></span></div>
-      <h1>業務システム導入前のセキュリティチェックリスト</h1>
-      <p class="article-intro">顧客情報や請求データを扱う業務システムを導入するなら、必要な機能と一緒に「誰が見られるか」「どこまで戻せるか」「公開後に誰が対応するか」を決めておきましょう。社内の担当者と開発会社が、見積もりの段階から確認できる5つの項目を紹介します。</p>
-      <div class="article-summary"><strong>この記事のポイント</strong><p>「セキュリティ対策あり」という見積書の記載を、役割ごとの権限、残す記録、復旧の目安、保守の分担に分けて確認します。</p></div>
-    </header>
-    <div class="column-shell article-layout">
-      <nav class="article-toc" aria-labelledby="tocTitle">
-        <h2 id="tocTitle">この記事の目次</h2>
-        <ol>
-          <li><a href="#permissions">アカウントと権限を分ける</a></li>
-          <li><a href="#data">保管するデータを絞る</a></li>
-          <li><a href="#logs">確認に使うログを決める</a></li>
-          <li><a href="#restore">バックアップと復旧を試す</a></li>
-          <li><a href="#maintenance">公開後の担当と連絡順を決める</a></li>
-          <li><a href="#checklist">見積もり時に使えるチェックリスト</a></li>
-        </ol>
-      </nav>
-      <div class="article-body">
-        <section class="article-section" id="permissions">
-          <h2>1. アカウントと権限を分ける</h2>
-          <p>「閲覧できるか」に加え、登録・編集・削除・CSV出力を役割ごとに確認します。担当者別のアカウントを用意し、管理者のログインには多要素認証を検討します。退職・異動や委託終了時に誰がアカウントを停止するかも決めておきます。</p>
-          <div class="article-table-wrap" tabindex="0" role="region" aria-label="受注管理の権限表（横にスクロールできます）">
-            <table>
-              <caption>受注管理の権限表の例</caption>
-              <thead><tr><th scope="col">役割</th><th scope="col">画面でできること</th><th scope="col">CSV出力</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">営業担当</th><td>自分の担当先の受注を閲覧・更新する</td><td>不可</td></tr>
-                <tr><th scope="row">経理担当</th><td>全社の請求に必要な受注情報を閲覧する</td><td>請求処理に必要な項目のみ</td></tr>
-                <tr><th scope="row">管理者</th><td>アカウントの追加・停止、権限の変更を行う</td><td>業務データの出力権限は別途付与</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>納品前は、担当外の情報を直接開こうとしてもアクセスできないことや、CSVに許可していない項目が入らないことを、各役割のテストアカウントで確認します。</p>
-        </section>
-        <section class="article-section" id="data">
-          <h2>2. 保管するデータを絞る</h2>
-          <p>顧客名、電話番号、住所などの項目ごとに、利用目的、閲覧できる人、保存先、削除するタイミングを決めます。例えば店舗で受け付ける来店予約では、受付に使わない住所の入力欄を省く方法があります。</p>
-          <p>通知・決済・会計などの外部サービスと連携する場合は、どの項目を送るか、接続の認証情報をどこで管理するか、契約終了時に連携を止められるかまで確認します。開発時の確認には、個人を特定できないサンプルを用意するとやり取りを始めやすくなります。</p>
-        </section>
-        <section class="article-section" id="logs">
-          <h2>3. 確認に使うログを決める</h2>
-          <p>権限の変更、データの削除、顧客情報の一括出力など、問題が起きたときに調べたい操作を挙げます。操作したアカウント、時刻、対象、処理結果を記録し、誰が閲覧できるかと保存期間を決めます。パスワードや接続の認証情報はログに残さない設計にします。</p>
-          <p>導入前に「昨日の顧客情報の出力記録を確認する」など、実際の問いを一つ用意し、担当者が画面上で必要な記録を探せるか試します。</p>
-        </section>
-        <section class="article-section" id="restore">
-          <h2>4. バックアップと復旧を試す</h2>
-          <p>バックアップの対象に、データベースだけでなく添付ファイルや稼働に必要な設定が含まれるか確認します。保存先やアクセス権限を本番環境と分け、想定するトラブルで両方を失うリスクを抑えます。</p>
-          <div class="article-example">
-            <strong>受注データを復元する例</strong>
-            <p>毎日午前2時にバックアップし、午後3時にデータが消えた場合、その朝の状態に戻せても、その後に受け付けた13時間分の注文は確認・再入力が必要になります。</p>
-            <p>「どの時点まで戻せれば業務を続けられるか」と「何時間以内に再開したいか」を別々に決め、テスト環境で復元して受注一覧と添付ファイルを開けるか確かめます。</p>
-          </div>
-        </section>
-        <section class="article-section" id="maintenance">
-          <h2>5. 公開後の担当と連絡順を決める</h2>
-          <p>公開後のアカウント管理、ソフトウェアの更新、通知の確認、障害時の調査と復旧を、社内担当者と開発会社のどちらが行うか決めます。連絡先、対応時間、保守費用に含まれる作業の範囲は、見積書や契約書で確認します。</p>
-          <p>トラブル時に最初に連絡する人と、業務を止めるか判断する人も分けておきましょう。受注が止まったときに電話で受け付ける運用なら、控えの保存先と、復旧後に誰が反映するかまで書いておきます。</p>
-        </section>
-        <section class="article-section" id="checklist">
-          <h2>見積もり時に使えるチェックリスト</h2>
-          <ul>
-            <li>役割ごとに閲覧・編集・出力できる範囲と、退職時の停止手順を決めた。</li>
-            <li>保存する項目・期間・外部に送る情報を決めた。</li>
-            <li>調査に必要な操作ログと、その閲覧担当者を決めた。</li>
-            <li>許容できるデータ損失と停止時間を決め、復元テストを見積もりに含めた。</li>
-            <li>公開後の更新と、トラブル時の連絡・対応の分担を書面にまとめた。</li>
-          </ul>
-          <p>相談には、「扱う主な情報」「使う部署」「止まると困る作業」の3点があると、必要な対策と保守の範囲を整理しやすくなります。</p>
-        </section>
-        <section class="article-section" id="references">
-          <h2>参考資料</h2>
-          <ul class="article-source-list"><li><a href="https://www.ipa.go.jp/security/guide/sme/about.html">IPA：中小企業の情報セキュリティ対策ガイドライン</a><small>バックアップ、クラウドサービスの利用、インシデント対応を検討するための資料です。</small></li></ul>
-        </section>
-        <aside class="article-author" aria-labelledby="authorTitle"><h2 id="authorTitle">この記事を書いた人：KGT</h2><p>大阪府堺市を拠点に、業務システム開発・業務自動化を行っています。在庫・予約・請求・外部サービス連携など、現在の業務に合う仕組みを設計・開発します。<a href="/#about">設計の考え方と開発の流れを見る</a></p></aside>
-        <section class="article-related" aria-labelledby="relatedTitle">
-          <h2 id="relatedTitle">関連するサービス・コラム</h2>
-          <ul>
-            <li><a href="/#security">KGTのセキュリティ設計を見る</a></li>
-            <li><a href="/column/system-development-cost.html">業務システム開発の費用を決める要素と、見積もりの確認ポイント</a></li>
-            <li><a href="/column/line-reservation-automation.html">LINE予約システムの導入前に決める5つの運用ルール</a></li>
-          </ul>
-          <a class="article-back" href="/column.html">コラム一覧へ戻る</a>
-        </section>
-      </div>
-    </div>
-  </article>
-  <section class="column-consult" id="columnContact" aria-labelledby="columnContactTitle"><div class="column-shell column-consult-inner">
-  <div><h2 id="columnContactTitle">業務の整理から、ご相談ください。</h2><p>大阪・堺市を拠点に、オンラインで全国のご相談に対応しています。<br>今の作業と、変えたいことからお聞かせください。ご相談・お見積りは無料です。</p></div>
-  <div><div class="contact-actions"><a class="button button-email" href="mailto:info@gutae.dev?subject=%E3%82%B3%E3%83%A9%E3%83%A0%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9A%E6%A5%AD%E5%8B%99%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AE%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88">メールで無料相談</a><a class="button button-line" href="https://lin.ee/QPi1J5m" target="_blank" rel="noopener">LINEで相談</a></div><a class="column-email" href="mailto:info@gutae.dev?subject=%E3%82%B3%E3%83%A9%E3%83%A0%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9A%E6%A5%AD%E5%8B%99%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AE%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88">info@gutae.dev</a></div>
-</div></section>
-</main>
-<footer class="column-footer"><a href="/">KGT ホーム</a><a href="/systems.html">システム一覧</a><a href="/column.html">コラム一覧</a><p>© 2026 KGT · 大阪府堺市</p></footer>
-<aside class="mobile-contact-cta" aria-label="お問い合わせ"><a class="mobile-contact-email" href="mailto:info@gutae.dev?subject=%E3%82%B3%E3%83%A9%E3%83%A0%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9A%E6%A5%AD%E5%8B%99%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AE%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88">メールで相談</a><a class="mobile-contact-line" href="https://lin.ee/QPi1J5m" target="_blank" rel="noopener">LINEで相談</a></aside>
-</body>
-</html>
+<body class="column-page"><a class="column-skip" href="#mainContent">본문으로 이동</a><nav class="site-nav" aria-label="주 메뉴"><a class="logo" href="/" aria-label="홈">맞춤형 개발</a><div class="nav-right"><ul><li><a href="/#about">개발 원칙</a></li><li><a href="/systems.html">프로젝트</a></li><li><a href="/#faq">자주 묻는 질문</a></li><li><a href="/column.html">칼럼</a></li><li><a href="#columnContact">문의하기</a></li></ul></div></nav><main id="mainContent"><nav class="column-breadcrumb column-shell" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/column.html">칼럼</a></li><li><span aria-current="page">업무 시스템 도입 전 보안 점검표</span></li></ol></nav><article><header class="article-header"><div class="article-meta"><span class="column-category">보안</span><time datetime="2026-11-16">2026.11.16</time></div><h1>업무 시스템 도입 전 보안 점검표</h1><p class="article-intro">고객 정보와 청구 데이터를 다루는 시스템을 도입한다면 필요한 기능과 함께 누가 조회할 수 있는지, 어디까지 복구할 수 있는지, 도입 후 누가 대응할지도 정해야 합니다. 사내 담당자와 개발사가 견적 단계부터 확인할 5가지 항목을 소개합니다.</p><div class="article-summary"><strong>핵심 내용</strong><p>보안 대책이라는 한 문장을 역할별 권한, 보관할 기록, 복구 기준, 유지보수 담당으로 나누어 확인하세요.</p></div></header><div class="column-shell article-layout"><nav class="article-toc" aria-labelledby="tocTitle"><h2 id="tocTitle">목차</h2><ol><li><a href="#permissions">1. 계정과 권한을 구분합니다</a></li><li><a href="#data">2. 보관할 데이터를 필요한 범위로 줄입니다</a></li><li><a href="#logs">3. 확인에 필요한 작업 기록을 정합니다</a></li><li><a href="#restore">4. 백업과 복원을 직접 시험합니다</a></li><li><a href="#maintenance">5. 도입 후 담당자와 연락 순서를 정합니다</a></li><li><a href="#checklist">견적 단계에서 사용할 점검표</a></li></ol></nav><div class="article-body"><section class="article-section" id="permissions"><h2>1. 계정과 권한을 구분합니다</h2><p>조회뿐 아니라 등록·수정·삭제·CSV 내보내기 권한도 역할별로 확인합니다. 담당자마다 계정을 만들고, 관리자 로그인에는 다중 인증을 검토합니다. 퇴사·부서 이동·위탁 종료 시 계정을 중지할 담당자도 정합니다.</p><div class="article-table-wrap" tabindex="0" role="region" aria-label="주문 관리 권한 예시 · 가로로 스크롤할 수 있습니다"><table><caption>주문 관리 권한 예시</caption><thead><tr><th scope="col">역할</th><th scope="col">가능한 작업</th><th scope="col">CSV 내보내기</th></tr></thead><tbody><tr><th scope="row">영업 담당</th><td>자신이 담당하는 거래처의 주문 조회·수정</td><td>불가</td></tr><tr><th scope="row">회계 담당</th><td>청구에 필요한 주문 정보 조회</td><td>청구에 필요한 항목만</td></tr><tr><th scope="row">관리자</th><td>계정 추가·중지와 권한 변경</td><td>업무 데이터 내보내기는 별도 권한</td></tr></tbody></table></div><p>도입 전에는 역할별 시험 계정으로 확인합니다. 권한 밖의 정보에 직접 접근할 수 없는지, 내보내기 파일에 허용되지 않은 항목이 포함되지 않는지 시험합니다.</p></section><section class="article-section" id="data"><h2>2. 보관할 데이터를 필요한 범위로 줄입니다</h2><p>고객명, 전화번호, 주소 등 항목별로 이용 목적, 조회 가능한 사람, 보관 위치, 삭제 시점을 정합니다. 예를 들어 방문 예약이라면 접수에 쓰지 않는 주소 입력란은 생략할 수 있습니다.</p><p>알림·결제·회계 서비스와 연동할 때는 전송 항목, 인증 정보의 보관 위치, 계약 종료 시 연결을 중단하는 방법까지 확인합니다. 개발 중에는 개인을 식별할 수 없는 샘플로 검토하는 것이 좋습니다.</p></section><section class="article-section" id="logs"><h2>3. 확인에 필요한 작업 기록을 정합니다</h2><p>권한 변경, 데이터 삭제, 고객 정보 일괄 내보내기처럼 문제가 발생했을 때 확인할 작업을 정합니다. 실행 계정, 시각, 대상, 처리 결과를 기록하고 조회 담당자와 보관 기간을 정합니다. 비밀번호나 연결 인증 정보는 기록에 남기지 않습니다.</p><p>도입 전에 어제 고객 정보를 내보낸 기록을 찾아보는 등 실제 질문 하나를 정해 담당자가 필요한 기록을 찾을 수 있는지 확인합니다.</p></section><section class="article-section" id="restore"><h2>4. 백업과 복원을 직접 시험합니다</h2><p>백업에 데이터베이스뿐 아니라 첨부파일과 운영에 필요한 설정도 포함되는지 확인합니다. 운영 환경과 백업의 저장 위치·접근 권한을 구분해 한 번의 장애로 모두 잃을 위험을 줄입니다.</p><div class="article-example"><strong>주문 데이터를 복구하는 경우</strong><p>매일 새벽 2시에 백업하고 오후 3시에 데이터가 사라졌다면, 새벽 상태로 복원해도 그 이후 13시간 동안 접수한 주문은 확인하고 다시 입력해야 합니다.</p><p>어느 시점까지 복구해야 업무를 이어 갈 수 있는지와 몇 시간 이내에 재개해야 하는지를 따로 정합니다. 시험 환경에서 복원한 뒤 주문 목록과 첨부파일이 열리는지 확인합니다.</p></div></section><section class="article-section" id="maintenance"><h2>5. 도입 후 담당자와 연락 순서를 정합니다</h2><p>계정 관리, 소프트웨어 업데이트, 알림 확인, 장애 조사·복구를 사내 담당자와 개발사 중 누가 맡는지 정합니다. 연락 방법, 대응 시간, 유지보수 비용에 포함되는 범위는 견적서나 계약서에서 확인합니다.</p><p>장애 시 처음 연락할 사람과 업무 중단을 판단할 사람도 구분합니다. 주문 시스템이 멈췄을 때 전화로 받는다면 메모 보관 위치와 복구 후 입력 담당자까지 정해 둡니다.</p></section><section class="article-section" id="checklist"><h2>견적 단계에서 사용할 점검표</h2><ul><li>역할별 조회·수정·내보내기 범위와 퇴사 시 계정 중지 절차를 정했는가?</li><li>보관할 항목·기간과 외부에 전송할 정보를 정했는가?</li><li>문제 확인에 필요한 작업 기록과 조회 담당자를 정했는가?</li><li>허용 가능한 데이터 손실·중단 시간을 정하고 복원 시험을 범위에 포함했는가?</li><li>도입 후 업데이트와 장애 대응 역할을 문서로 정리했는가?</li></ul><p>상담할 때 주요 정보, 사용하는 부서, 멈추면 곤란한 업무를 알려 주시면 보안 대책과 유지보수 범위를 구체적으로 정리할 수 있습니다.</p></section><section class="article-section" id="references"><h2>참고 자료</h2><ul class="article-source-list"><li><a href="https://www.ipa.go.jp/security/guide/sme/about.html" target="_blank" rel="noopener">일본 IPA: 중소기업 정보 보안 대책 가이드라인</a><small>백업, 클라우드 서비스, 사고 대응을 검토할 때 참고할 수 있는 일본어 자료입니다.</small></li></ul></section><section class="article-related" aria-labelledby="relatedTitle"><h2 id="relatedTitle">함께 읽어 볼 내용</h2><ul><li><a href="/column/line-reservation-automation.html">LINE 예약 시스템 도입 전에 정할 5가지 운영 규칙</a></li><li><a href="/column/excel-to-system.html">엑셀 관리에서 업무 시스템으로 전환하는 기준과 절차</a></li><li><a href="/column/system-development-cost.html">업무 시스템 개발 비용과 견적 확인 방법</a></li><li><a href="/column/inventory-system-requirements.html">재고 관리 시스템 도입 전에 정할 5가지</a></li><li><a href="/systems.html">업무별 프로젝트 보기</a></li></ul><a class="article-back" href="/column.html">칼럼 목록으로 돌아가기</a></section></div></div></article><section class="column-consult" id="columnContact" aria-labelledby="columnContactTitle"><div class="column-shell column-consult-inner"><div><h2 id="columnContactTitle">지금의 업무부터 이야기해 주세요.</h2><p>온라인으로 편하게 상담하실 수 있습니다.<br>현재의 작업과 개선하고 싶은 부분을 알려 주세요. 상담과 견적은 무료입니다.</p></div><div><div class="contact-actions"><a class="button button-email" href="mailto:info@machinowebs.com?subject=%EB%A7%9E%EC%B6%A4%ED%98%95%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B0%9C%EB%B0%9C%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%20%EB%B0%8F%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">이메일 무료 상담</a></div><a class="column-email" href="mailto:info@machinowebs.com">info@machinowebs.com</a></div></div></section></main><footer class="column-footer"><a href="/">홈</a><a href="/systems.html">프로젝트</a><a href="/column.html">칼럼</a><p>© 2026 맞춤형 시스템 개발</p></footer><aside class="mobile-contact-cta" aria-label="문의하기"><a class="mobile-contact-email" href="mailto:info@machinowebs.com?subject=%EC%B9%BC%EB%9F%BC%20%EA%B4%80%EB%A0%A8%20%EC%83%81%EB%8B%B4%3A%20%EC%97%85%EB%AC%B4%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EB%8F%84%EC%9E%85%20%EC%A0%84%20%EB%B3%B4%EC%95%88%20%EC%A0%90%EA%B2%80%ED%91%9C">이메일 상담</a></aside></body></html>

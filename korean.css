@@ -1,0 +1,32 @@
+/* Korean typography for the independent site. */
+body { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+h1, h2, h3, p, a, button { word-break: keep-all; }
+.site-nav .logo { font-size: 23px; letter-spacing: -.055em; white-space: nowrap; }
+.nav .logo { font-size: 20px; }
+.hero-scene-meta { font-size: 10px; line-height: 1.8; }
+.project-image-note, .system-overview .project-image-note { font-size: 11px; line-height: 1.8; }
+.case-visual figcaption { font-size: 12px; line-height: 1.8; }
+.catalog-disclosure, #imagePreview p { font-size: 12px; }
+.case-visual { margin-top: 0; }
+.case-visual img { display: block; }
+.catalog-grid .service-card { scroll-margin-top: 100px; }
+.contact-address { overflow-wrap: anywhere; }
+@media(max-width:600px) {
+  .site-nav .logo { font-size: 17px; }
+  .site-nav ul { gap: 12px; }
+  .site-nav ul a { font-size: 10px; }
+  .site-nav ul li:last-child a { font-size: 10px; padding: 9px 11px; }
+  .hero h1 { font-size: clamp(33px, 9vw, 46px); line-height: 1.5; }
+  .hero-actions { gap: 16px; }
+  .hero .button { padding-inline: 15px; }
+  .hero-actions .text-link { font-size: 11px; }
+  .hero-scene-meta { font-size: 10px; }
+  .system-overview { grid-template-columns: 1.1fr 1fr; gap: 15px; }
+  .system-overview .project-image-note { padding: 8px; font-size: 10px; }
+  .system-overview h3 { font-size: 16px; }
+  .catalog-disclosure { font-size: 11px; }
+  .catalog-grid .service-card { scroll-margin-top: 82px; }
+}
+@media(max-width:380px) {
+  .site-nav ul li:first-child { display: none; }
+}
