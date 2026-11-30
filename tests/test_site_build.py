@@ -6,6 +6,7 @@ import json
 import os
 import re
 import subprocess
+import struct
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -70,6 +71,8 @@ class SiteBuildTest(unittest.TestCase):
                             continue
                         path = url.path
                         target = filename if not path else ('index.html' if path == '/' else path.lstrip('/'))
+                        if not (root / target).is_file():
+                            target += '.html'
                         self.assertTrue((root / target).is_file(), (filename, value))
                         if url.fragment and target in pages:
                             self.assertIn(url.fragment, pages[target].ids, (filename, value))
@@ -92,7 +95,7 @@ class SiteBuildTest(unittest.TestCase):
             self.build(root, 'https://preview.example.test', 'contact@example.test')
             for file in root.rglob('*.html'):
                 page = Page(file.read_text())
-                path = '/' if file.name == 'index.html' else '/' + file.relative_to(root).as_posix()
+                path = '/' if file.name == 'index.html' else '/' + file.relative_to(root).as_posix().removesuffix('.html')
                 canon = [attrs['href'] for tag, attrs in page.elements if attrs.get('rel') == 'canonical']
                 self.assertEqual(canon, ['https://preview.example.test' + path])
                 for tag, attrs in page.elements:
@@ -102,6 +105,39 @@ class SiteBuildTest(unittest.TestCase):
                         self.assertEqual(urlsplit(attrs['href']).path, 'contact@example.test')
             self.assertEqual(len(ET.parse(root / 'sitemap.xml').getroot()), 11)
             self.assertIn('https://preview.example.test/sitemap.xml', (root / 'robots.txt').read_text())
+
+    def test_share_previews_have_public_images_and_matching_urls(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / 'site'
+            origin = 'https://system.machinowebs.com'
+            self.build(root, origin)
+            images = set()
+            for file in root.rglob('*.html'):
+                page = Page(file.read_text())
+                meta = {attrs.get('property', attrs.get('name')): attrs.get('content')
+                        for tag, attrs in page.elements if tag == 'meta'}
+                canon = [attrs['href'] for tag, attrs in page.elements if attrs.get('rel') == 'canonical']
+                self.assertEqual(meta['og:url'], canon[0])
+                self.assertFalse(meta['og:url'].endswith('.html'))
+                self.assertEqual(meta['og:site_name'], '마치노웹')
+                self.assertIn('마치노웹', meta['og:title'])
+                self.assertEqual(meta['og:image'], meta['og:image:secure_url'])
+                self.assertEqual(meta['og:image'], meta['twitter:image'])
+                self.assertEqual(meta['og:image:type'], 'image/png')
+                self.assertEqual(meta['twitter:card'], 'summary_large_image')
+                self.assertTrue(meta['og:image:alt'])
+                self.assertTrue(meta['twitter:image:alt'])
+                self.assertTrue(meta['og:image'].startswith(origin + '/images/social/'))
+                image = root / urlsplit(meta['og:image']).path.lstrip('/')
+                data = image.read_bytes()
+                self.assertEqual(data[:8], b'\x89PNG\r\n\x1a\n')
+                self.assertEqual(struct.unpack('>II', data[16:24]), (1200, 630))
+                self.assertGreater(len(data), 5000)
+                self.assertLess(len(data), 500000)
+                images.add(meta['og:image'])
+            self.assertEqual(len(images), 11)
+            self.assertEqual((root / 'images/social-card.png').read_bytes(),
+                             (ROOT / 'images/social/home.png').read_bytes())
 
 
 if __name__ == '__main__':

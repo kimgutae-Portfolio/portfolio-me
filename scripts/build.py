@@ -22,13 +22,17 @@ PAGES = [
 ASSETS = [
     'service.css', 'mobile-contact.css', 'home.css', 'spatial.css', 'systems.css',
     'korean.css', 'systems.js', 'spatial.js', 'motion.js', 'cases/case.css',
-    'column/column.css', 'images/favicon.svg', 'images/social-card.png',
+    'column/column.css', 'images/favicon.svg',
 ]
 PROJECT_IMAGES = [
     f'images/services/{name}-v2.png'
     for name in ('payment', 'reservation', 'messages', 'inventory', 'invoice',
                  'attendance', 'team', 'commerce', 'vehicles', 'voucher', 'voice')
 ]
+
+
+def page_path(page):
+    return '/' if page == 'index.html' else '/' + page.removesuffix('.html')
 
 
 def build(output):
@@ -55,23 +59,39 @@ def build(output):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / asset, target)
 
+    # A changed image gets a new URL, including for messenger image caches.
+    social_images = {}
+    for source in sorted((ROOT / 'images/social').glob('*.png')):
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()[:12]
+        public = Path('images/social') / f'{source.stem}-{digest}.png'
+        target = output / public
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        social_images['/' + source.relative_to(ROOT).as_posix()] = '/' + public.as_posix()
+    # Older link previews may still request the previous shared image URL.
+    shutil.copy2(ROOT / 'images/social/home.png', output / 'images/social-card.png')
+
     def absolute(value):
         if isinstance(value, dict):
             return {k: absolute(v) for k, v in value.items()}
         if isinstance(value, list):
             return [absolute(v) for v in value]
         if isinstance(value, str) and value.startswith('/'):
-            return site_url + value
+            return site_url + value.removesuffix('.html')
         return value
 
     for page in PAGES:
         text = (ROOT / page).read_text().replace(config['contactEmail'], email)
+        for source, public in social_images.items():
+            text = text.replace(source, public)
+        # Match Vercel's extensionless public URLs without a redirect hop.
+        text = re.sub(r'(href=")(/[^"?]*?)\.html(?=[?#"])', r'\1\2', text)
         if site_url:
-            path = '/' if page == 'index.html' else '/' + page
+            path = page_path(page)
             url = escape(site_url + path, quote=True)
             meta = f'  <link rel="canonical" href="{url}">\n  <meta property="og:url" content="{url}">\n'
             text = text.replace('</head>', meta + '</head>')
-            text = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")(/[^\"]+)', lambda m: m[1] + site_url + m[2], text)
+            text = re.sub(r'(<meta (?:property="og:image(?::secure_url)?"|name="twitter:image") content=")(/[^\"]+)', lambda m: m[1] + site_url + m[2], text)
             text = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', lambda m: m[1] + json.dumps(absolute(json.loads(m[2])), ensure_ascii=False) + m[3], text, flags=re.S)
         else:
             def omit_url(match):
@@ -96,7 +116,7 @@ def build(output):
         sitemap = ET.Element(f'{{{ns}}}urlset')
         for page in PAGES:
             entry = ET.SubElement(sitemap, f'{{{ns}}}url')
-            ET.SubElement(entry, f'{{{ns}}}loc').text = site_url + ('/' if page == 'index.html' else '/' + page)
+            ET.SubElement(entry, f'{{{ns}}}loc').text = site_url + page_path(page)
             ET.SubElement(entry, f'{{{ns}}}lastmod').text = '2026-11-30'
         ET.ElementTree(sitemap).write(output / 'sitemap.xml', encoding='UTF-8', xml_declaration=True)
         robots += f'\nSitemap: {site_url}/sitemap.xml\n'

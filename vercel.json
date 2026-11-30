@@ -1,6 +1,7 @@
 {
   "buildCommand": "python3 scripts/build.py",
   "outputDirectory": "dist",
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     {
