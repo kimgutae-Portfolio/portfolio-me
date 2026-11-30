@@ -1,32 +1,77 @@
-/* Korean typography for the independent site. */
-body { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; word-break: keep-all; overflow-wrap: break-word; }
-h1, h2, h3, p, a, button { word-break: keep-all; }
-.site-nav .logo { font-size: 23px; letter-spacing: -.055em; white-space: nowrap; }
-.nav .logo { font-size: 20px; }
-.hero-scene-meta { font-size: 10px; line-height: 1.8; }
-.project-image-note, .system-overview .project-image-note { font-size: 11px; line-height: 1.8; }
-.case-visual figcaption { font-size: 12px; line-height: 1.8; }
-.catalog-disclosure, #imagePreview p { font-size: 12px; }
-.case-visual { margin-top: 0; }
-.case-visual img { display: block; }
-.catalog-grid .service-card { scroll-margin-top: 100px; }
-.contact-address { overflow-wrap: anywhere; }
-@media(max-width:600px) {
-  .site-nav .logo { font-size: 17px; }
-  .site-nav ul { gap: 12px; }
-  .site-nav ul a { font-size: 10px; }
-  .site-nav ul li:last-child a { font-size: 10px; padding: 9px 11px; }
-  .hero h1 { font-size: clamp(33px, 9vw, 46px); line-height: 1.5; }
-  .hero-actions { gap: 16px; }
-  .hero .button { padding-inline: 15px; }
-  .hero-actions .text-link { font-size: 11px; }
-  .hero-scene-meta { font-size: 10px; }
-  .system-overview { grid-template-columns: 1.1fr 1fr; gap: 15px; }
-  .system-overview .project-image-note { padding: 8px; font-size: 10px; }
-  .system-overview h3 { font-size: 16px; }
-  .catalog-disclosure { font-size: 11px; }
-  .catalog-grid .service-card { scroll-margin-top: 82px; }
+/* Shared typography and controls for the Korean site. */
+:root { --bg:#faf9f5; --paper:#fff; --ink:#263d32; --muted:#606a61; --line:#d8dcd3; --sage:#eceee6; --green:#28543d; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif; word-break:keep-all; overflow-wrap:break-word; }
+h1,h2,h3,p,a,button { word-break:keep-all; }
+h1,h2,h3 { text-wrap:pretty; }
+.site-nav { height:80px; background:#faf9f5f5; border-bottom:1px solid var(--line); backdrop-filter:none; }
+.site-nav .logo { font-size:25px; letter-spacing:-.035em; font-weight:750; white-space:nowrap; }
+.site-nav .logo,.nav .logo { display:inline-flex; align-items:center; flex-shrink:0; }
+.site-nav .logo img,.nav .logo img { display:block; width:170px; height:auto; }
+.site-nav ul { gap:28px; }
+.site-nav ul a { font-size:14px; font-weight:500; }
+.site-nav ul li:last-child a { border-radius:2px; padding:11px 20px; }
+.button,.contact-btn { border-radius:2px; font-size:15px; font-weight:600; box-shadow:none; transition:background .2s,color .2s; }
+.button:hover,.contact-btn:hover { transform:none; box-shadow:none; }
+.button.button-email:hover { box-shadow:none; }
+.text-link { font-size:14px; }
+.section-tag,.catalog-eyebrow,.column-eyebrow { letter-spacing:.02em; font-size:13px; font-weight:500; }
+.section-title { letter-spacing:-.035em; }
+.section-desc { font-size:16px; line-height:1.9; }
+.contact-address { font-size:15px; overflow-wrap:anywhere; }
+.contact-note { font-size:13px; }
+.mobile-contact-cta { box-shadow:none; backdrop-filter:none; }
+.mobile-contact-cta a { border-radius:2px; font-weight:600; }
+.case-visual figcaption,.hero-scene-meta,.catalog-disclosure,#imagePreview p { font-size:12px; line-height:1.8; color:var(--muted); }
+.catalog-grid .service-card { scroll-margin-top:100px; }
+footer { color:#626d63; }
+.column-page,.catalog-page { background:var(--bg); }
+.column-page .column-eyebrow { margin-bottom:16px; }
+.column-page .column-hero { padding-block:38px 54px; }
+.column-hero h1 { font-size:clamp(32px,3.4vw,48px); line-height:1.4; letter-spacing:-.035em; }
+.column-hero-copy { font-size:16px; line-height:1.9; }
+.column-card { grid-template-columns:42px 1fr 110px; gap:28px; padding-block:30px; }
+.column-number { color:#6e786b; font-size:21px; }
+.column-card-meta,.article-meta { font-size:13px; }
+.column-card h3 { font-size:24px; line-height:1.5; }
+.column-card p { font-size:15px; line-height:1.85; margin-top:12px; }
+.column-card-side { padding-left:0; border-left:0; }
+.column-card-side a { font-size:14px; }
+.article-header h1 { font-size:clamp(30px,3.1vw,44px); line-height:1.4; letter-spacing:-.035em; }
+.article-intro { font-size:17px; line-height:1.9; }
+.article-toc li { font-size:13px; }
+.article-body p,.article-body li { font-size:16px; line-height:1.95; }
+.article-section h2 { font-size:25px; line-height:1.5; }
+.column-consult h2 { font-size:29px; font-weight:600; }
+.column-consult p,.column-consult .column-email { font-size:15px; }
+.column-footer a,.column-footer p { font-size:13px; }
+.column-page .article-callout { border-radius:0; background:#eeefe9; border-color:#28543d; }
+.column-page .article-body th,.column-page .article-body td { font-size:14px; }
+.article-toc a,.article-source-list small,.article-body caption { font-size:13px; }
+.article-note,.article-example { background:#f0f0e9; border-radius:0; }
+.cta .cta-actions { justify-content:flex-start; }
+#imagePreview { border-radius:2px; box-shadow:none; }
+@media(max-width:800px) {
+  .site-nav ul { gap:18px; }
+  .site-nav ul a { font-size:13px; }
+  .column-card { grid-template-columns:30px 1fr; gap:18px; }
+  .column-card-side { grid-column:2; }
 }
-@media(max-width:380px) {
-  .site-nav ul li:first-child { display: none; }
+@media(max-width:600px) {
+  .site-nav { height:72px; padding-inline:20px; gap:16px; }
+  .site-nav .logo { font-size:21px; }
+  .site-nav .logo img,.nav .logo img { width:128px; }
+  .site-nav ul { gap:14px; }
+  .site-nav ul a { font-size:12px; }
+  .site-nav ul li:first-child,.site-nav ul li:nth-child(3) { display:none; }
+  .site-nav ul li:last-child a { font-size:12px; padding:9px 11px; }
+  .column-page .column-shell { padding-inline:24px; }
+  .column-page .column-hero { padding-block:20px 38px; }
+  .column-hero-copy { font-size:15px; }
+  .column-card h3 { font-size:21px; }
+  .column-card p { font-size:14px; }
+  .article-intro { font-size:16px; }
+  .article-body p,.article-body li { font-size:16px; line-height:1.9; }
+  .article-section h2 { font-size:23px; }
+  .column-consult h2 { font-size:25px; }
+  .catalog-grid .service-card { scroll-margin-top:88px; }
 }

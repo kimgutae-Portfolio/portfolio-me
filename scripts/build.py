@@ -22,7 +22,8 @@ PAGES = [
 ASSETS = [
     'service.css', 'mobile-contact.css', 'home.css', 'spatial.css', 'systems.css',
     'korean.css', 'systems.js', 'spatial.js', 'motion.js', 'cases/case.css',
-    'column/column.css', 'images/favicon.svg',
+    'column/column.css', 'images/brand/machinoweb-logo.png',
+    'images/brand/favicon-32.png', 'images/brand/apple-touch-icon.png',
 ]
 PROJECT_IMAGES = [
     f'images/services/{name}-v2.png'
