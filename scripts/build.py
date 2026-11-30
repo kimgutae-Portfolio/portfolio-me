@@ -24,6 +24,11 @@ ASSETS = [
     'korean.css', 'systems.js', 'spatial.js', 'motion.js', 'cases/case.css',
     'column/column.css', 'images/favicon.svg', 'images/social-card.png',
 ]
+PROJECT_IMAGES = [
+    f'images/services/{name}-v2.png'
+    for name in ('payment', 'reservation', 'messages', 'inventory', 'invoice',
+                 'attendance', 'team', 'commerce', 'vehicles', 'voucher', 'voice')
+]
 
 
 def build(output):
@@ -44,7 +49,7 @@ def build(output):
     output.mkdir(parents=True)
 
     # Copy only public assets, excluding research and old brand artwork.
-    assets = ASSETS + [str(p.relative_to(ROOT)) for p in sorted((ROOT / 'images/previews').glob('*-ko.svg'))]
+    assets = ASSETS + PROJECT_IMAGES
     for asset in assets:
         target = output / asset
         target.parent.mkdir(parents=True, exist_ok=True)

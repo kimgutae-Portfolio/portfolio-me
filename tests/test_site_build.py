@@ -77,11 +77,11 @@ class SiteBuildTest(unittest.TestCase):
             self.assertIn('${visible}개 프로젝트', scripts)
             self.assertNotRegex(scripts, '[ぁ-ゟ゠-ヿ一-鿿]')
             self.assertIn('systems.js?v=', (root / 'systems.html').read_text())
-            self.assertEqual(len(list((root / 'images/previews').glob('*.svg'))), 11)
+            self.assertEqual(len(list((root / 'images/services').glob('*-v2.png'))), 11)
             for image in (root / 'images').rglob('*.svg'):
                 ET.parse(image)
                 self.assertNotRegex(image.read_text(), '[ぁ-ゟ゠-ヿ一-鿿]|KGT')
-            for excluded in ('sales', 'docs', '.git', 'site.config.json', 'scripts', 'images/services'):
+            for excluded in ('sales', 'docs', '.git', 'site.config.json', 'scripts', 'images/previews'):
                 self.assertFalse((root / excluded).exists(), excluded)
             self.assertFalse((root / 'sitemap.xml').exists())
             self.assertNotIn('canonical', (root / 'index.html').read_text())
