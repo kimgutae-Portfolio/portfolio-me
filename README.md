@@ -14,12 +14,17 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 별도의 Vercel 프로젝트에서 이 브랜치를 연결합니다. 기존 프로젝트의 배포 브랜치는 변경하지 않습니다.
 
+- 배포 브랜치: `codex/korean-standalone-site`
+- 배포 주소: `https://system.machinowebs.com`
+
 - 빌드 명령: `python3 scripts/build.py`
 - 출력 폴더: `dist`
 - 환경 변수 `SITE_URL`: 실제 배포할 주소. `https://도메인` 형식이며 경로는 넣지 않습니다.
 - 문의 이메일: `site.config.json`의 `contactEmail`. 현재 `info@machinowebs.com`입니다. 환경 변수 `CONTACT_EMAIL`로도 변경할 수 있습니다.
 
-도메인을 정하면 `site.config.json`의 `siteUrl` 또는 배포 환경의 `SITE_URL`에 지정합니다. 빌드가 각 페이지의 canonical·공유 주소와 사이트맵을 해당 도메인으로 생성합니다. 도메인이 비어 있으면 기존 사이트를 가리키는 주소를 넣지 않습니다.
+`site.config.json`의 `siteUrl`은 `https://system.machinowebs.com`으로 설정되어 있습니다. 빌드가 각 페이지의 canonical·공유 주소와 사이트맵을 해당 도메인으로 생성합니다. 배포 환경의 `SITE_URL`이 설정되어 있다면 그 값이 우선하므로 같은 주소인지 확인합니다.
+
+Vercel 프로젝트의 도메인 설정에 `system.machinowebs.com`을 추가한 뒤, 도메인을 관리하는 DNS에 이름이 `system`인 CNAME 레코드를 등록합니다. 연결 대상은 Vercel이 해당 프로젝트에 표시하는 값을 사용합니다. 연결 확인 후 HTTPS 인증서 발급 상태를 확인합니다.
 
 공개 출력에는 사이트 실행에 필요한 파일만 포함합니다. 영업 자료, 디자인 문서, 이전 이미지, 저장소 설정은 복사하지 않습니다.
 
