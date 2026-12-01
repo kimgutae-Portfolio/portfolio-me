@@ -31,38 +31,4 @@
     }
   });
 
-  const dialog = document.getElementById('imagePreview');
-  const previewImage = document.getElementById('imagePreviewImage');
-  const previewTitle = document.getElementById('imagePreviewTitle');
-  const original = document.getElementById('imagePreviewOriginal');
-  let previewTrigger;
-
-  document.querySelectorAll('.service-image').forEach(button => {
-    button.addEventListener('click', () => {
-      const image = button.querySelector('img');
-      if (typeof dialog.showModal !== 'function') {
-        window.open(image.src, '_blank', 'noopener');
-        return;
-      }
-      previewTrigger = button;
-      previewImage.src = image.src;
-      previewImage.alt = image.alt;
-      previewTitle.textContent = button.closest('.service-card').querySelector('.card-title').textContent;
-      original.href = image.src;
-      dialog.showModal();
-      document.body.classList.add('is-preview-open');
-    });
-  });
-  document.getElementById('imagePreviewClose').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
-      dialog.close();
-    }
-  });
-  dialog.addEventListener('close', () => {
-    document.body.classList.remove('is-preview-open');
-    previewTrigger?.focus({ preventScroll: true });
-  });
 })();

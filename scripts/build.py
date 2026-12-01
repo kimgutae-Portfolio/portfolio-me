@@ -20,15 +20,10 @@ PAGES = [
     'column/system-development-cost.html', 'column/inventory-system-requirements.html',
 ]
 ASSETS = [
-    'service.css', 'mobile-contact.css', 'home.css', 'spatial.css', 'systems.css',
-    'korean.css', 'systems.js', 'spatial.js', 'motion.js', 'cases/case.css',
+    'service.css', 'mobile-contact.css', 'home.css', 'systems.css',
+    'korean.css', 'systems.js', 'home.js', 'cases/case.css',
     'column/column.css', 'images/brand/machinoweb-logo.png',
     'images/brand/favicon-32.png', 'images/brand/apple-touch-icon.png',
-]
-PROJECT_IMAGES = [
-    f'images/services/{name}-v2.png'
-    for name in ('payment', 'reservation', 'messages', 'inventory', 'invoice',
-                 'attendance', 'team', 'commerce', 'vehicles', 'voucher', 'voice')
 ]
 
 
@@ -54,7 +49,7 @@ def build(output):
     output.mkdir(parents=True)
 
     # Copy only public assets, excluding research and old brand artwork.
-    assets = ASSETS + PROJECT_IMAGES
+    assets = ASSETS
     for asset in assets:
         target = output / asset
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -118,7 +113,7 @@ def build(output):
         for page in PAGES:
             entry = ET.SubElement(sitemap, f'{{{ns}}}url')
             ET.SubElement(entry, f'{{{ns}}}loc').text = site_url + page_path(page)
-            ET.SubElement(entry, f'{{{ns}}}lastmod').text = '2026-11-30'
+            ET.SubElement(entry, f'{{{ns}}}lastmod').text = '2026-12-01'
         ET.ElementTree(sitemap).write(output / 'sitemap.xml', encoding='UTF-8', xml_declaration=True)
         robots += f'\nSitemap: {site_url}/sitemap.xml\n'
     (output / 'robots.txt').write_text(robots)

@@ -75,3 +75,9 @@ footer { color:#626d63; }
   .column-consult h2 { font-size:25px; }
   .catalog-grid .service-card { scroll-margin-top:88px; }
 }
+
+/* Shared brand controls follow the quieter wordmark. */
+.site-nav ul li:last-child a,.button.button-email { background:#28543d; color:#fff; border-radius:6px; }
+.site-nav ul li:last-child a:hover,.button.button-email:hover { background:#1e4431; }
+.site-nav .logo img,.nav .logo img { width:164px; }
+@media(max-width:600px) { .site-nav .logo img,.nav .logo img { width:128px; } }

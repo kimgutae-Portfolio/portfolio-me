@@ -80,7 +80,9 @@ class SiteBuildTest(unittest.TestCase):
             self.assertIn('${visible}개 프로젝트', scripts)
             self.assertNotRegex(scripts, '[ぁ-ゟ゠-ヿ一-鿿]')
             self.assertIn('systems.js?v=', (root / 'systems.html').read_text())
-            self.assertEqual(len(list((root / 'images/services').glob('*-v2.png'))), 11)
+            self.assertFalse((root / 'images/services').exists())
+            for file in root.rglob('*.html'):
+                self.assertNotRegex(file.read_text(), r'images/services/|AI로 제작|imagePreview|예시 화면 확대')
             for image in (root / 'images').rglob('*.svg'):
                 ET.parse(image)
                 self.assertNotRegex(image.read_text(), '[ぁ-ゟ゠-ヿ一-鿿]|KGT')
