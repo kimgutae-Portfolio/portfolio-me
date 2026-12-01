@@ -22,7 +22,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 ## 새 도메인 배포
 
-현재 `machinowebs-system` Vercel 프로젝트에 빌드 결과를 직접 업로드해 배포했습니다. Git 저장소 자동 배포는 연결되어 있지 않습니다. 소스 브랜치는 `codex/korean-standalone-site`이며, 저장소 쓰기 인증 후 별도 프로젝트에 연결할 수 있습니다.
+`machinowebs-system` Vercel 프로젝트는 GitHub의 `kimgutae-Portfolio/portfolio-me` 저장소와 연결되어 있습니다. Production 환경의 Branch Tracking은 `codex/korean-standalone-site`입니다. 이 브랜치에 커밋을 푸시하면 Vercel이 자동으로 빌드하고, 성공한 배포에 `system.machinowebs.com`을 연결합니다.
 
 - 배포 브랜치: `codex/korean-standalone-site`
 - 배포 주소: `https://system.machinowebs.com`
@@ -38,7 +38,9 @@ Vercel 프로젝트의 도메인 설정에 `system.machinowebs.com`을 추가한
 
 현재 Cloudflare에는 `system` → `b166c090055abb33.vercel-dns-017.com` CNAME이 DNS 전용·자동 TTL로 등록되어 있습니다. Vercel에서 도메인 상태가 `Valid Configuration`임을 확인했습니다.
 
-직접 업데이트할 때는 `python3 scripts/build.py`로 생성한 `dist` 폴더를 Vercel Drop에서 기존 `machinowebs-system` 프로젝트로 배포합니다. 소스 폴더 전체를 업로드하지 않습니다.
+일반 업데이트는 작업 브랜치에서 커밋한 뒤 `git push origin codex/korean-standalone-site`로 진행합니다. 빌드 명령과 출력 폴더는 저장소 루트의 `vercel.json`을 사용합니다. Vercel의 Deployments에서 해당 커밋이 Production · Ready 상태인지 확인합니다. 다른 브랜치는 Preview 환경으로 구분됩니다.
+
+수동 배포가 필요할 때만 `python3 scripts/build.py`로 생성한 `dist` 폴더를 Vercel Drop에서 기존 `machinowebs-system` 프로젝트로 업로드합니다. 소스 폴더 전체를 업로드하지 않습니다.
 
 공개 출력에는 사이트 실행에 필요한 파일만 포함합니다. 영업 자료, 디자인 문서, 이전 이미지, 저장소 설정은 복사하지 않습니다.
 
