@@ -1,12 +1,14 @@
-# 마치노웹 로고
+# 마치노웹 로고와 글꼴
 
-2026-12-01: AI가 그린 한글 글자를 실제 글꼴로 교체했습니다. Apple SD Gothic Neo Medium으로 마치노웹 워드마크를 렌더링하고, 둥근 선으로 연결한 두 개의 모듈을 심볼로 조합했습니다. 글꼴 파일 자체는 배포하지 않습니다.
+2026-12-01: 웹사이트의 로고 글자를 이미지에서 분리해 HTML 텍스트로 표시합니다. 메인 업무 흐름 그래픽의 글씨 역시 HTML/CSS로 표시하며 종이와 함께 기울이지 않습니다.
 
-- 제작: `scripts/generate_brand_assets.py` (Pillow, 로컬 글꼴)
-- 웹 로고: `images/brand/machinoweb-logo.png` (1000×233, 투명 배경)
-- 미리보기: `images/brand/logo-preview.png` (1200×400)
+- 공통 글꼴: `korean.css`의 `--font-site` (`Apple SD Gothic Neo`, `Malgun Gothic`, `Noto Sans KR`, sans-serif)
+- 웹 로고: `images/brand/machinoweb-symbol.svg` + `.logo-wordmark` HTML 텍스트
+- 배경: #F1F3F4
+- 기본 글씨: #1C2328
+- 공유 이미지용 PNG 로고: `images/brand/machinoweb-logo.png` (1000×233, 투명 배경)
+- 로고 미리보기: `images/brand/logo-preview.png` (1200×400)
 - 파비콘: `images/brand/favicon-32.png`
 - 모바일 아이콘: `images/brand/apple-touch-icon.png`
-- 색상: #28543d
 
-로고 변경 후 `scripts/generate_social_cards.py`로 공유 이미지 11종도 다시 생성합니다. 기존 AI 생성 로고를 수정한 이미지가 아닌, 실제 글꼴과 코드로 재제작한 로고입니다.
+공유 미리보기는 이미지 파일이 필요하므로, 같은 실제 한글 글꼴로 `scripts/generate_brand_assets.py`와 `scripts/generate_social_cards.py`에서 렌더링합니다. 글꼴 파일 자체는 배포하지 않습니다. 웹사이트의 글꼴 표시에는 기기에 설치된 공통 글꼴 목록을 사용합니다.

@@ -21,20 +21,20 @@
 .catalog-disclosure { margin:23px 0 32px; font-size:12px; color:var(--muted); line-height:1.8; max-width:750px; }
  .catalog-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px; }
 .catalog-grid .service-card { min-width:0; display:grid; grid-template-columns:32px minmax(0,1fr); gap:20px; border:0; border-top:1px solid var(--line); border-radius:0; background:none; padding:30px 0 36px; overflow:visible; }
-.catalog-index { font-size:13px; color:#7b8779; padding-top:3px; }
+.catalog-index { font-size:13px; color:#5E6972; padding-top:3px; }
 .catalog-grid .service-details { padding:0; }
 .catalog-card-category { font-size:12px; color:var(--muted); margin-bottom:10px; }
 .catalog-grid .card-title { font-size:23px; font-weight:600; line-height:1.5; letter-spacing:-.03em; margin-bottom:13px; }
 .catalog-grid .card-desc { font-size:15px; line-height:1.9; color:var(--muted); margin:0; }
-.project-flow { list-style:none; margin-top:22px; border-left:1px solid #c8d2c3; padding-left:17px; }
-.project-flow li { font-size:13px; color:#46634d; line-height:1.7; padding-block:4px; position:relative; }
-.project-flow li::before { content:''; width:5px; height:5px; background:#8aa185; position:absolute; border-radius:50%; left:-20px; top:13px; }
+.project-flow { list-style:none; margin-top:22px; border-left:1px solid #D3DBE0; padding-left:17px; }
+.project-flow li { font-size:13px; color:#1C2328; line-height:1.7; padding-block:4px; position:relative; }
+.project-flow li::before { content:''; width:5px; height:5px; background:#5E6972; position:absolute; border-radius:50%; left:-20px; top:13px; }
 .catalog-grid .case-link { display:inline-block; font-size:14px; margin-top:22px; font-weight:500; text-underline-offset:5px; }
-.catalog-contact { max-width:none; background:#263d32; color:#faf9f5; padding:55px 44px; }
+.catalog-contact { max-width:none; background:#1C2328; color:#F1F3F4; padding:55px 44px; }
 .catalog-contact-inner { max-width:1152px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:36px; }
-.catalog-contact .catalog-eyebrow { color:#c4d0c4; }
+.catalog-contact .catalog-eyebrow { color:#D3DBE0; }
 .catalog-contact h2 { margin:13px 0; font-size:30px; line-height:1.5; font-weight:600; letter-spacing:-.03em; }
-.catalog-contact p:last-child { font-size:15px; color:#d4dcd1; }
+.catalog-contact p:last-child { font-size:15px; color:#D3DBE0; }
 .catalog-contact-methods { flex-shrink:0; }
 .catalog-footer { max-width:1240px; margin:auto; display:flex; align-items:center; gap:28px; padding:28px 44px; border:0; text-align:left; }
 .catalog-footer a,.catalog-footer p { font-size:13px; }

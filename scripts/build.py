@@ -22,7 +22,8 @@ PAGES = [
 ASSETS = [
     'service.css', 'mobile-contact.css', 'home.css', 'systems.css',
     'korean.css', 'systems.js', 'home.js', 'cases/case.css',
-    'column/column.css', 'images/brand/machinoweb-logo.png',
+    'column/column.css', 'images/brand/machinoweb-symbol.svg',
+    'images/brand/machinoweb-logo.png',
     'images/brand/favicon-32.png', 'images/brand/apple-touch-icon.png',
 ]
 

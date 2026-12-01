@@ -1,12 +1,11 @@
 /* Shared typography and controls for the Korean site. */
-:root { --bg:#faf9f5; --paper:#fff; --ink:#263d32; --muted:#606a61; --line:#d8dcd3; --sage:#eceee6; --green:#28543d; }
-body { font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif; word-break:keep-all; overflow-wrap:break-word; }
+:root { --font-site:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif; --bg:#F1F3F4; --paper:#fff; --ink:#1C2328; --text:var(--ink); --muted:#5E6972; --line:#D3DBE0; --border:var(--line); --sage:#E7ECEF; --green:var(--ink); --accent:var(--ink); --line-green:var(--ink); }
+body { font-family:var(--font-site); background:var(--bg); color:var(--ink); word-break:keep-all; overflow-wrap:break-word; }
 h1,h2,h3,p,a,button { word-break:keep-all; }
 h1,h2,h3 { text-wrap:pretty; }
-.site-nav { height:80px; background:#faf9f5f5; border-bottom:1px solid var(--line); backdrop-filter:none; }
+.site-nav { height:80px; background:#F1F3F4f5; border-bottom:1px solid var(--line); backdrop-filter:none; }
 .site-nav .logo { font-size:25px; letter-spacing:-.035em; font-weight:750; white-space:nowrap; }
 .site-nav .logo,.nav .logo { display:inline-flex; align-items:center; flex-shrink:0; }
-.site-nav .logo img,.nav .logo img { display:block; width:170px; height:auto; }
 .site-nav ul { gap:28px; }
 .site-nav ul a { font-size:14px; font-weight:500; }
 .site-nav ul li:last-child a { border-radius:2px; padding:11px 20px; }
@@ -23,14 +22,14 @@ h1,h2,h3 { text-wrap:pretty; }
 .mobile-contact-cta a { border-radius:2px; font-weight:600; }
 .case-visual figcaption,.hero-scene-meta,.catalog-disclosure,#imagePreview p { font-size:12px; line-height:1.8; color:var(--muted); }
 .catalog-grid .service-card { scroll-margin-top:100px; }
-footer { color:#626d63; }
+footer { color:#5E6972; }
 .column-page,.catalog-page { background:var(--bg); }
 .column-page .column-eyebrow { margin-bottom:16px; }
 .column-page .column-hero { padding-block:38px 54px; }
 .column-hero h1 { font-size:clamp(32px,3.4vw,48px); line-height:1.4; letter-spacing:-.035em; }
 .column-hero-copy { font-size:16px; line-height:1.9; }
 .column-card { grid-template-columns:42px 1fr 110px; gap:28px; padding-block:30px; }
-.column-number { color:#6e786b; font-size:21px; }
+.column-number { color:#5E6972; font-size:21px; }
 .column-card-meta,.article-meta { font-size:13px; }
 .column-card h3 { font-size:24px; line-height:1.5; }
 .column-card p { font-size:15px; line-height:1.85; margin-top:12px; }
@@ -44,10 +43,10 @@ footer { color:#626d63; }
 .column-consult h2 { font-size:29px; font-weight:600; }
 .column-consult p,.column-consult .column-email { font-size:15px; }
 .column-footer a,.column-footer p { font-size:13px; }
-.column-page .article-callout { border-radius:0; background:#eeefe9; border-color:#28543d; }
+.column-page .article-callout { border-radius:0; background:#F1F3F4; border-color:#1C2328; }
 .column-page .article-body th,.column-page .article-body td { font-size:14px; }
 .article-toc a,.article-source-list small,.article-body caption { font-size:13px; }
-.article-note,.article-example { background:#f0f0e9; border-radius:0; }
+.article-note,.article-example { background:#F1F3F4; border-radius:0; }
 .cta .cta-actions { justify-content:flex-start; }
 #imagePreview { border-radius:2px; box-shadow:none; }
 @media(max-width:800px) {
@@ -59,7 +58,6 @@ footer { color:#626d63; }
 @media(max-width:600px) {
   .site-nav { height:72px; padding-inline:20px; gap:16px; }
   .site-nav .logo { font-size:21px; }
-  .site-nav .logo img,.nav .logo img { width:128px; }
   .site-nav ul { gap:14px; }
   .site-nav ul a { font-size:12px; }
   .site-nav ul li:first-child,.site-nav ul li:nth-child(3) { display:none; }
@@ -77,7 +75,20 @@ footer { color:#626d63; }
 }
 
 /* Shared brand controls follow the quieter wordmark. */
-.site-nav ul li:last-child a,.button.button-email { background:#28543d; color:#fff; border-radius:6px; }
-.site-nav ul li:last-child a:hover,.button.button-email:hover { background:#1e4431; }
-.site-nav .logo img,.nav .logo img { width:164px; }
-@media(max-width:600px) { .site-nav .logo img,.nav .logo img { width:128px; } }
+.site-nav ul li:last-child a,.button.button-email { background:#1C2328; color:#fff; border-radius:6px; }
+.site-nav ul li:last-child a:hover,.button.button-email:hover { background:#1C2328; }
+
+/* Words remain live HTML; only the symbol is an image. */
+button,input,select,textarea { font-family:var(--font-site); }
+.site-nav,.nav { background:var(--bg); }
+.site-nav .logo,.nav .logo { gap:9px; font-family:var(--font-site); font-size:25px; font-weight:500; color:var(--ink); letter-spacing:-.04em; line-height:1; }
+.site-nav .logo .logo-symbol,.nav .logo .logo-symbol { width:33px; height:33px; flex-shrink:0; }
+.logo .logo-wordmark { font:inherit; color:inherit; letter-spacing:inherit; margin:0; vertical-align:baseline; }
+.site-nav ul li:last-child a,.button.button-email { background:var(--ink); color:#fff; }
+.site-nav ul li:last-child a:hover,.button.button-email:hover { background:#33414B; }
+.mobile-contact-cta { background:var(--bg); border-color:var(--line); }
+.column-page .article-body p,.column-page .article-body li { color:var(--ink); }
+@media(max-width:600px) {
+ .site-nav .logo,.nav .logo { font-size:21px; gap:7px; }
+ .site-nav .logo .logo-symbol,.nav .logo .logo-symbol { width:27px; height:27px; }
+}

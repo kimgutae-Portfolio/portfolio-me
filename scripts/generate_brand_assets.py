@@ -7,7 +7,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 FONT = os.environ.get('BRAND_FONT', '/System/Library/Fonts/AppleSDGothicNeo.ttc')
-COLOR = '#28543d'
+COLOR = '#1C2328'
 
 def symbol(size):
     factor = 4
@@ -38,10 +38,10 @@ def generate():
     logo.thumbnail((1000,233),Image.Resampling.LANCZOS)
     final.alpha_composite(logo,((1000-logo.width)//2,0))
     final.save(output/'machinoweb-logo.png',optimize=True)
-    preview=Image.new('RGB',(1200,400),'#faf9f5')
+    preview=Image.new('RGB',(1200,400),'#F1F3F4')
     preview.paste(final,(100,84),final)
     preview.save(output/'logo-preview.png',optimize=True)
     for size,name in [(32,'favicon-32.png'),(180,'apple-touch-icon.png')]:
-        icon=Image.new('RGBA',(size,size),'#faf9f5');icon.alpha_composite(symbol(size));icon.save(output/name,optimize=True)
+        icon=Image.new('RGBA',(size,size),'#F1F3F4');icon.alpha_composite(symbol(size));icon.save(output/name,optimize=True)
     print('로고·미리보기·아이콘 생성 완료')
 if __name__=='__main__':generate()

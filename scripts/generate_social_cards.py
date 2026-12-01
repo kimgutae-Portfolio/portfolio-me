@@ -25,27 +25,27 @@ CARDS = [
 
 
 def font(size, bold=False):
-    return ImageFont.truetype(FONT, size, index=6 if bold else 4)
+    return ImageFont.truetype(FONT, size, index=6 if bold else 0)
 
 
 def generate():
     output = ROOT / 'images/social'
     output.mkdir(parents=True, exist_ok=True)
     for slug, category, title, subtitle in CARDS:
-        image = Image.new('RGB', (1200, 630), '#f5f2eb')
+        image = Image.new('RGB', (1200, 630), '#F1F3F4')
         draw = ImageDraw.Draw(image)
         logo = Image.open(ROOT / 'images/brand/machinoweb-logo.png').convert('RGBA')
         logo.thumbnail((245, 62), Image.Resampling.LANCZOS)
         image.paste(logo, (87, 77), logo)
-        draw.line((88, 156, 1112, 156), fill='#bfc5bb', width=2)
-        draw.text((88, 202), category, font=font(25), fill='#657065')
+        draw.line((88, 156, 1112, 156), fill='#D3DBE0', width=2)
+        draw.text((88, 202), category, font=font(25), fill='#5E6972')
         # One reading column; no corner labels or repeated service footer.
         title_font = font(62, True)
         if max(draw.textlength(line, font=title_font) for line in title.split('\n')) > 1010:
             title_font = font(55, True)
         draw.multiline_text((83, 269), title, font=title_font,
-                            fill='#253d32', spacing=17)
-        draw.text((88, 493), subtitle, font=font(29), fill='#59655c')
+                            fill='#1C2328', spacing=17)
+        draw.text((88, 493), subtitle, font=font(29), fill='#5E6972')
         image.save(output / f'{slug}.png', optimize=True)
     print(f'{len(CARDS)}개 공유 이미지 생성 완료')
 

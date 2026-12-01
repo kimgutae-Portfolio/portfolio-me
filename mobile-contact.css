@@ -1,21 +1,21 @@
 /* Email inquiry actions shared across the site. */
 .button.button-email {
-  background: #214b34;
+  background: #1C2328;
   color: #fff;
 }
 
 .button.button-email:hover {
-  background: #173c28;
-  box-shadow: 0 8px 24px #183b2b18;
+  background: #1C2328;
+  box-shadow: 0 8px 24px #1C232818;
 }
 
 .site-nav ul li:last-child a {
-  background: #214b34;
+  background: #1C2328;
   color: #fff;
 }
 
 .site-nav ul li:last-child a:hover {
-  background: #173c28;
+  background: #1C2328;
 }
 
 .contact-actions,
@@ -29,8 +29,8 @@
 
 .contact-btn.contact-btn-email,
 .catalog-contact .button.button-email {
-  background: #f2f5eb;
-  color: #183b2b;
+  background: #F1F3F4;
+  color: #1C2328;
   min-width: 200px;
 }
 
@@ -46,7 +46,7 @@
 
 .button.button-email:focus-visible,
 .contact-btn:focus-visible {
-  outline: 2px solid #b47c48;
+  outline: 2px solid #5E6972;
   outline-offset: 4px;
 }
 
@@ -65,7 +65,7 @@
   margin-top: 16px;
   font-size: 11px;
   line-height: 1.9;
-  color: #c4d3b8;
+  color: #D3DBE0;
 }
 
 .catalog-contact-methods {
@@ -137,8 +137,8 @@
       calc(10px + env(safe-area-inset-bottom, 0px))
       max(16px, env(safe-area-inset-left, 0px));
     background: rgba(247, 248, 242, .96);
-    border-top: 1px solid #dce4d8;
-    box-shadow: 0 -5px 20px #183b2b08;
+    border-top: 1px solid #D3DBE0;
+    box-shadow: 0 -5px 20px #1C232808;
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
   }
@@ -160,17 +160,17 @@
   }
 
   .mobile-contact-email {
-    background: #214b34;
+    background: #1C2328;
     color: #fff;
   }
 
   .mobile-contact-email:hover,
   .mobile-contact-email:active {
-    background: #173c28;
+    background: #1C2328;
   }
 
   .mobile-contact-cta a:focus-visible {
-    outline: 3px solid #183b2b;
+    outline: 3px solid #1C2328;
     outline-offset: 3px;
   }
 
