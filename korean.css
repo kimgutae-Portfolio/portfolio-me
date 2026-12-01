@@ -1,5 +1,5 @@
 /* Shared typography and controls for the Korean site. */
-:root { --font-site:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif; --bg:#F1F3F4; --paper:#fff; --ink:#1C2328; --text:var(--ink); --muted:#5E6972; --line:#D3DBE0; --border:var(--line); --sage:#E7ECEF; --green:var(--ink); --accent:var(--ink); --line-green:var(--ink); }
+:root { --font-site:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif; --bg:#F1F3F4; --paper:#fff; --ink:#1C2328; --text:var(--ink); --muted:#5E6972; --line:#D3DBE0; --border:var(--line); --sage:#E7ECEF; --accent:#147D67; --accent-hover:#106653; --soft:#F3FBF7; --soft-blue:#EEF7FC; --green:var(--accent); --line-green:var(--accent); }
 body { font-family:var(--font-site); background:var(--bg); color:var(--ink); word-break:keep-all; overflow-wrap:break-word; }
 h1,h2,h3,p,a,button { word-break:keep-all; }
 h1,h2,h3 { text-wrap:pretty; }
@@ -75,20 +75,38 @@ footer { color:#5E6972; }
 }
 
 /* Shared brand controls follow the quieter wordmark. */
-.site-nav ul li:last-child a,.button.button-email { background:#1C2328; color:#fff; border-radius:6px; }
-.site-nav ul li:last-child a:hover,.button.button-email:hover { background:#1C2328; }
+.site-nav ul li:last-child a,.button.button-email { background:var(--accent); color:#fff; border-radius:6px; }
+.site-nav ul li:last-child a:hover,.button.button-email:hover { background:var(--accent-hover); }
 
 /* Words remain live HTML; only the symbol is an image. */
 button,input,select,textarea { font-family:var(--font-site); }
-.site-nav,.nav { background:var(--bg); }
+.site-nav,.nav { background:var(--paper); }
 .site-nav .logo,.nav .logo { gap:9px; font-family:var(--font-site); font-size:25px; font-weight:500; color:var(--ink); letter-spacing:-.04em; line-height:1; }
 .site-nav .logo .logo-symbol,.nav .logo .logo-symbol { width:33px; height:33px; flex-shrink:0; }
 .logo .logo-wordmark { display:inline-block; font:inherit; color:inherit; letter-spacing:inherit; margin:0; vertical-align:baseline; }
-.site-nav ul li:last-child a,.button.button-email { background:var(--ink); color:#fff; }
-.site-nav ul li:last-child a:hover,.button.button-email:hover { background:#33414B; }
-.mobile-contact-cta { background:var(--bg); border-color:var(--line); }
+.site-nav ul li:last-child a,.button.button-email { background:var(--accent); color:#fff; }
+.site-nav ul li:last-child a:hover,.button.button-email:hover { background:var(--accent-hover); }
+.mobile-contact-cta { background:var(--paper); border-color:var(--line); }
 .column-page .article-body p,.column-page .article-body li { color:var(--ink); }
 @media(max-width:600px) {
  .site-nav .logo,.nav .logo { font-size:21px; gap:7px; }
  .site-nav .logo .logo-symbol,.nav .logo .logo-symbol { width:27px; height:27px; }
 }
+
+/* White reading surfaces and restrained fresh accents keep the grey base light. */
+.catalog-page main,.column-page main,.nav + main { background:var(--paper); }
+.catalog-contact,.column-page .column-consult { background:var(--soft); color:var(--ink); border-top:1px solid #DDEDE5; }
+.catalog-contact .catalog-eyebrow,.column-category { color:var(--accent); }
+.catalog-contact p:last-child,.column-consult p { color:var(--muted); }
+.catalog-contact .button.button-email,.column-consult .button.button-email { background:var(--accent); color:#fff; }
+.catalog-contact .button.button-email:hover,.column-consult .button.button-email:hover { background:var(--accent-hover); }
+.mobile-contact-email { background:var(--accent); }
+.mobile-contact-email:hover,.mobile-contact-email:active { background:var(--accent-hover); }
+.catalog-filters button[aria-pressed="true"] { color:var(--accent); border-bottom-color:var(--accent); }
+.catalog-disclosure { background:var(--soft); border-color:#D5E9DF; border-left-color:var(--accent); }
+.catalog-disclosure-icon { color:var(--accent); }
+.project-flow { border-left-color:#CEE6DB; }
+.project-flow li { color:#3D6C5A; }
+.project-flow li::before { background:#8ABEA8; }
+.column-page .article-callout,.article-note,.article-example { background:var(--soft); border-color:#CEE6DB; }
+.column-number { color:#7B9E90; }
