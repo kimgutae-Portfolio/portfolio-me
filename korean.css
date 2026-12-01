@@ -20,7 +20,7 @@ h1,h2,h3 { text-wrap:pretty; }
 .contact-note { font-size:13px; }
 .mobile-contact-cta { box-shadow:none; backdrop-filter:none; }
 .mobile-contact-cta a { border-radius:2px; font-weight:600; }
-.case-visual figcaption,.hero-scene-meta,.catalog-disclosure,#imagePreview p { font-size:12px; line-height:1.8; color:var(--muted); }
+.case-visual figcaption,.hero-scene-meta,#imagePreview p { font-size:12px; line-height:1.8; color:var(--muted); }
 .catalog-grid .service-card { scroll-margin-top:100px; }
 footer { color:#5E6972; }
 .column-page,.catalog-page { background:var(--bg); }
@@ -83,7 +83,7 @@ button,input,select,textarea { font-family:var(--font-site); }
 .site-nav,.nav { background:var(--bg); }
 .site-nav .logo,.nav .logo { gap:9px; font-family:var(--font-site); font-size:25px; font-weight:500; color:var(--ink); letter-spacing:-.04em; line-height:1; }
 .site-nav .logo .logo-symbol,.nav .logo .logo-symbol { width:33px; height:33px; flex-shrink:0; }
-.logo .logo-wordmark { font:inherit; color:inherit; letter-spacing:inherit; margin:0; vertical-align:baseline; }
+.logo .logo-wordmark { display:inline-block; font:inherit; color:inherit; letter-spacing:inherit; margin:0; vertical-align:baseline; }
 .site-nav ul li:last-child a,.button.button-email { background:var(--ink); color:#fff; }
 .site-nav ul li:last-child a:hover,.button.button-email:hover { background:#33414B; }
 .mobile-contact-cta { background:var(--bg); border-color:var(--line); }
