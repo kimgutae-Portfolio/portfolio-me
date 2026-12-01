@@ -150,30 +150,6 @@
 .journey-art--improve svg { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:#BAD5C3; stroke-width:1.3; }
 .journey-art--improve span,.journey-art--improve strong { position:relative; }
 .journey-art--improve strong { background:#E4F1E8; }
-/* Editorial rhythm: one large recommendation, two smaller notes. */
-.journal { max-width:none; padding:85px 32px; background:#FCFCF8; border-block:1px solid #EEF0E7; }
-.journal-inner { max-width:1152px; margin:auto; }
-.journal-grid { display:grid; grid-template-columns:1fr 1fr; gap:23px; }
-.journal-grid a { display:block; text-decoration:none; }
-.journal-feature { background:#E9F5EE; border:1px solid #DEECE3; padding:33px 36px; border-radius:15px; position:relative; overflow:hidden; }
-.journal-art { height:180px; position:relative; margin-bottom:20px; }
-.journal-art svg { position:absolute; right:0; top:0; width:210px; height:180px; fill:none; stroke:#A6CCB5; stroke-width:1.2; }
-.journal-art svg path:nth-child(2) { stroke:#74A589; stroke-width:2; }
-.journal-art > span { position:absolute; left:0; top:30px; color:#A8CEB8; font-size:63px; line-height:1; font-weight:400; letter-spacing:-.06em; }
-.journal-meta { color:#83998D; font-size:11px; margin-bottom:14px; }
-.journal-grid h3 { font-size:28px; font-weight:500; line-height:1.5; letter-spacing:-.035em; }
-.journal-grid h3 + p { font-size:14px; color:#6B7F72; line-height:1.9; margin-top:13px; }
-.journal-read { display:inline-flex; align-items:center; gap:30px; font-size:12px; color:#4B795F; margin-top:24px; }
-.journal-side { display:grid; gap:23px; }
-.journal-note { padding:29px 31px; border-radius:15px; position:relative; overflow:hidden; border:1px solid transparent; }
-.journal-note--blue { background:#EDF5FC; border-color:#E1EBF4; }
-.journal-note--cream { background:#FCF5E9; border-color:#EEE6D8; }
-.journal-note h3 { font-size:24px; position:relative; z-index:1; }
-.journal-mark { position:absolute; right:18px; top:14px; font-size:90px; color:#D4E5F2; letter-spacing:-.05em; line-height:1; }
-.journal-mark--words { font-size:39px; line-height:1.25; color:#E9DCC6; top:42px; right:25px; }
-.journal-note--blue .journal-meta,.journal-note--blue h3 + p { color:#7B90A0; }
-.journal-note--cream .journal-meta,.journal-note--cream h3 + p { color:#97836B; }
-.journal-grid a:hover h3 { text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
 #faq { border-top:0; }
 #faq .section-header { position:sticky; top:125px; align-self:start; }
 .faq-list { background:#F7FBF9; border:1px solid #E1EBE5; border-radius:13px; padding:0 25px; }
@@ -208,8 +184,6 @@
  .journey-layout { gap:55px; }
  .journey-stage { padding:32px 27px; }
  .journey-stage h3 { font-size:27px; }
- .journal-grid h3 { font-size:25px; }
- .journal-note h3 { font-size:22px; }
 }
 @media(max-width:800px) {
  .experience-heading { align-items:start; gap:25px; }
@@ -240,15 +214,6 @@
  .journey-stage h3 br { display:none; }
  .journey-stage-head { margin-bottom:18px; }
  .journey-art { max-width:370px; margin-inline:auto; }
- .journal-grid { grid-template-columns:1fr; }
- .journal-feature { min-height:430px; }
- .journal-art { position:absolute; right:25px; top:35px; width:230px; opacity:.75; }
- .journal-art > span { display:none; }
- .journal-feature .journal-meta { padding-top:170px; }
- .journal-side { grid-template-columns:1fr 1fr; }
- .journal-note { padding:24px; }
- .journal-note h3 { font-size:21px; }
- .journal-mark { opacity:.6; }
  #faq .section-header { position:static; }
 }
 @media(max-width:600px) {
@@ -321,19 +286,6 @@
  .journey-art { font-size:11px; margin-top:25px; }
  .journey-art span,.journey-art strong { padding:10px; }
  .journey-art--build > i { width:12px; }
- .journal { padding:48px 24px; }
- .journal-feature { padding:28px 25px; }
- .journal-feature .journal-meta { padding-top:150px; }
- .journal-art { right:15px; top:22px; width:190px; }
- .journal-art svg { width:180px; }
- .journal-grid h3 { font-size:26px; }
- .journal-grid h3 + p { font-size:14px; }
- .journal-side { grid-template-columns:1fr; gap:18px; }
- .journal-note { padding:26px 24px; }
- .journal-note h3 { font-size:23px; }
- .journal-mark { right:19px; }
- .journal-note--cream h3 { max-width:220px; }
- .journal .experience-heading > a { margin-top:20px; }
  .faq-list { padding-inline:19px; }
  #faq { padding-top:48px; }
 }
