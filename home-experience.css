@@ -299,3 +299,75 @@
  .journey-stage { padding-inline:20px; }
  .journey-art span,.journey-art strong { padding-inline:7px; }
 }
+/* Concrete work before/after adds substance without turning the reel into a list. */
+.showcase-heading { align-items:end; }
+.showcase-heading-right { max-width:450px; }
+.showcase-heading-right > p { font-size:15px; line-height:1.9; text-align:left; }
+.showcase-browse-hint { display:block; margin-top:13px; color:#81958A; font-size:12px; }
+.project-slide { min-height:500px; }
+.project-workstory { margin-top:24px; }
+.project-workstory > div + div { margin-top:19px; }
+.project-workstory dt { font-size:11px; font-weight:500; color:#85A391; letter-spacing:.015em; margin-bottom:7px; }
+.project-workstory dd { margin:0; font-size:15px; line-height:1.85; color:var(--ink); }
+.project-workstory > div:last-child dt { color:#417B5B; }
+.project-slide--reservation .project-workstory dt { color:#88A3B6; }
+.project-slide--reservation .project-workstory > div:last-child dt { color:#4F83A7; }
+.project-slide--commerce .project-workstory dt { color:#AD987A; }
+.project-slide--commerce .project-workstory > div:last-child dt { color:#95723F; }
+.project-slide--invoice { background:#F6F3FD; border-color:#E8E0F3; }
+.project-slide--invoice .slide-category,.project-slide--invoice .project-workstory dt { color:#A18FB7; }
+.project-slide--invoice .project-workstory > div:last-child dt { color:#8461A6; }
+.project-slide--attendance { background:#FFF4F0; border-color:#F2E2D9; }
+.project-slide--attendance .slide-category,.project-slide--attendance .project-workstory dt { color:#B79B8A; }
+.project-slide--attendance .project-workstory > div:last-child dt { color:#A5755A; }
+.invoice-scene { flex-direction:column; padding:6px 18px; }
+.invoice-source { padding:10px 24px; border:1px solid #E1D5EF; background:#fff; border-radius:8px; font-size:13px; color:#9B83B4; }
+.invoice-connection { height:23px; width:1px; background:#CDB9E1; }
+.invoice-document { min-width:145px; padding:18px 22px; text-align:center; border:1px solid #DCCCEA; border-radius:12px; background:#EDE4F7; color:#9774B5; }
+.invoice-document svg { display:block; width:46px; height:53px; margin:0 auto 9px; }
+.invoice-document strong { font-size:15px; font-weight:500; }
+.invoice-delivery { display:flex; justify-content:center; gap:15px; padding-top:23px; position:relative; }
+.invoice-delivery::before { content:''; position:absolute; top:0; left:50%; width:1px; height:23px; background:#CDB9E1; }
+.invoice-delivery span { padding:10px 15px; border:1px solid #E2D6EF; border-radius:8px; background:#fff; font-size:12px; color:#9B83B4; }
+.attendance-scene { min-height:300px; }
+.attendance-route { position:absolute; inset:0; width:100%; height:100%; stroke:#DEC2B1 !important; }
+.attendance-record,.attendance-payroll { position:absolute; padding:13px 18px; background:#fff; border:1px solid #EDD9CC; border-radius:9px; font-size:13px; color:#B18C75; }
+.attendance-record { left:0; top:8%; }
+.attendance-payroll { right:0; bottom:6%; background:#F8E8DD; }
+.attendance-clock { position:relative; display:flex; flex-direction:column; align-items:center; gap:9px; padding:19px; background:#FCEDE4; border:1px solid #EED7C7; border-radius:50%; width:157px; height:157px; color:#B58C6F; }
+.attendance-clock svg { width:78px; height:78px; }
+.attendance-clock strong { font-weight:500; font-size:13px; }
+.showcase-dots { flex-wrap:wrap; }
+@media(max-width:1050px) {
+ .showcase-heading-right { max-width:380px; }
+ .project-slide { min-height:530px; }
+ .project-workstory dd { font-size:14px; }
+}
+@media(max-width:800px) {
+ .showcase-heading-right { max-width:580px; }
+ .showcase-browse-hint { text-align:left; }
+ .project-slide { min-height:0; }
+ .project-workstory { max-width:480px; }
+}
+@media(max-width:600px) {
+ .showcase-heading-right > p { font-size:14px; }
+ .showcase-browse-hint { font-size:11px; }
+ .project-workstory { margin-top:22px; }
+ .project-workstory > div + div { margin-top:17px; }
+ .project-workstory dd { font-size:14px; line-height:1.9; }
+ .project-workstory dt { font-size:10px; }
+ .invoice-scene { padding:22px 0 10px; min-height:260px; }
+ .invoice-document { min-width:127px; padding:16px 18px; }
+ .invoice-document svg { width:39px; height:45px; }
+ .invoice-document strong { font-size:13px; }
+ .invoice-delivery { gap:10px; }
+ .invoice-delivery span { padding:9px 11px; font-size:11px; }
+ .attendance-scene { min-height:240px; }
+ .attendance-clock { width:135px; height:135px; padding:15px; }
+ .attendance-clock svg { width:68px; height:68px; }
+ .attendance-clock strong { font-size:11px; }
+ .attendance-record,.attendance-payroll { padding:10px 13px; font-size:11px; }
+}
+@media(max-width:600px) {
+ .showcase-dots { display:grid; grid-template-columns:repeat(3,max-content); gap:4px; }
+}

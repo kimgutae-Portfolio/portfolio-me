@@ -55,6 +55,8 @@
   const previous = document.querySelector('[data-project-prev]');
   const next = document.querySelector('[data-project-next]');
   const counter = document.getElementById('projectCurrent');
+  const total = document.getElementById('projectTotal');
+  if (total) total.textContent = String(slides.length).padStart(2, '0');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let pending = false;
