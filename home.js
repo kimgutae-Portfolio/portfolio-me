@@ -45,3 +45,111 @@
     figure.setAttribute('aria-label', `${item.name}의 업무 흐름`);
   }));
 })();
+
+/* A horizontal project reel stays native to touchpads and touch screens. */
+(() => {
+  const reel = document.querySelector('.project-reel');
+  if (!reel) return;
+  const slides = [...reel.querySelectorAll('.project-slide')];
+  const dots = [...document.querySelectorAll('[data-project-index]')];
+  const previous = document.querySelector('[data-project-prev]');
+  const next = document.querySelector('[data-project-next]');
+  const counter = document.getElementById('projectCurrent');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let pending = false;
+  function sync() {
+    const position = reel.scrollLeft;
+    current = slides.reduce((best, slide, index) =>
+      Math.abs(slide.offsetLeft - position) < Math.abs(slides[best].offsetLeft - position) ? index : best, 0);
+    dots.forEach((dot, index) => dot.setAttribute('aria-pressed', String(index === current)));
+    previous.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    counter.textContent = String(current + 1).padStart(2, '0');
+    pending = false;
+  }
+  function show(index) {
+    const target = slides[Math.max(0, Math.min(slides.length - 1, index))];
+    reel.scrollTo({ left:target.offsetLeft, behavior:reduced.matches ? 'auto' : 'smooth' });
+  }
+  previous.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  dots.forEach(dot => dot.addEventListener('click', () => show(Number(dot.dataset.projectIndex))));
+  reel.addEventListener('keydown', event => {
+    if (event.target !== reel) return;
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === 'Home') show(0);
+    else if (event.key === 'End') show(slides.length - 1);
+    else show(current + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  reel.addEventListener('scroll', () => {
+    if (!pending) { pending = true; requestAnimationFrame(sync); }
+  }, { passive:true });
+  window.addEventListener('resize', () => {
+    reel.scrollLeft = slides[current].offsetLeft;
+    sync();
+  }, { passive:true });
+  document.querySelector('.showcase-controls').hidden = false;
+  document.querySelector('.showcase-dots').hidden = false;
+  sync();
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.closest('.project-slide').classList.add('is-in-view'); observer.unobserve(entry.target); }
+    }), { threshold:.3 });
+    slides.forEach(slide => observer.observe(slide.querySelector('.project-scene')));
+  }
+})();
+
+/* Select a principle from the map; every label is real HTML text. */
+(() => {
+  const buttons = [...document.querySelectorAll('[data-security]')];
+  const details = [...document.querySelectorAll('.security-detail')];
+  function select(button, focus = false) {
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    details.forEach(detail => { detail.hidden = detail.id !== button.getAttribute('aria-controls'); });
+    if (focus) button.focus();
+  }
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => select(button));
+    button.addEventListener('keydown', event => {
+      if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(event.key)) return;
+      event.preventDefault();
+      const direction = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : -1;
+      select(buttons[(index + direction + buttons.length) % buttons.length], true);
+    });
+  });
+})();
+
+/* Scroll-driven emphasis: no timers, forced scrolling or auto-advancing copy. */
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduced.matches) {
+    const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); reveal.unobserve(entry.target); }
+    }), { threshold:.12, rootMargin:'0px 0px -30px 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(element => reveal.observe(element));
+    document.documentElement.classList.add('motion-ready');
+    // If the preference changes while the page is open, never leave content hidden.
+    reduced.addEventListener('change', event => {
+      if (event.matches) document.documentElement.classList.remove('motion-ready');
+    });
+  }
+  const stages = [...document.querySelectorAll('[data-journey]')];
+  const number = document.getElementById('journeyCurrent');
+  const meter = document.querySelector('.journey-meter i');
+  if (!stages.length) return;
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target));
+    const active = [...visible].sort((a, b) =>
+      Math.abs((a.getBoundingClientRect().top + a.getBoundingClientRect().bottom) / 2 - innerHeight * .45) - Math.abs((b.getBoundingClientRect().top + b.getBoundingClientRect().bottom) / 2 - innerHeight * .45))[0];
+    if (!active) return;
+    const index = Number(active.dataset.journey);
+    stages.forEach(stage => stage.classList.toggle('is-current', stage === active));
+    number.textContent = String(index + 1).padStart(2, '0');
+    meter.style.transform = `scaleX(${(index + 1) / stages.length})`;
+  }, { rootMargin:'-20% 0px -40% 0px', threshold:[0, .15, .35, .6] });
+  stages.forEach(stage => observer.observe(stage));
+})();
