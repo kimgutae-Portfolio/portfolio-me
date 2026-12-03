@@ -43,10 +43,55 @@ class Page(HTMLParser):
 
 
 class SiteBuildTest(unittest.TestCase):
-    def build(self, output, url='', email='info@machinowebs.com'):
-        env = {**os.environ, 'SITE_URL': url, 'CONTACT_EMAIL': email}
+    def build(self, output, url='', email='info@machinowebs.com', deployment=''):
+        env = {**os.environ, 'SITE_URL': url, 'CONTACT_EMAIL': email,
+               'VERCEL_ENV': deployment}
         subprocess.run(['python3', str(ROOT / 'scripts/build.py'), '--output', str(output)],
                        env=env, check=True, capture_output=True, text=True)
+
+    def test_production_analytics_on_every_page_without_preview_tracking(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / 'site'
+            self.build(root, deployment='production')
+            sources = set()
+            pages = list(root.rglob('*.html'))
+            self.assertEqual(len(pages), 11)
+            for file in pages:
+                scripts = [attrs for tag, attrs in Page(file.read_text()).elements
+                           if tag == 'script' and attrs.get('src', '').startswith('/assets/analytics-')]
+                self.assertEqual(len(scripts), 1, file)
+                self.assertIn('defer', scripts[0])
+                sources.add(scripts[0]['src'])
+            self.assertEqual(len(sources), 1)
+            bundle = root / sources.pop().lstrip('/')
+            # Execute the browser bundle twice to check SDK initialization and
+            # duplicate protection without a module runtime in the browser.
+            subprocess.run(['node', '-e', '''
+                const fs = require('node:fs');
+                const vm = require('node:vm');
+                const assert = require('node:assert/strict');
+                const scripts = [];
+                const context = vm.createContext({ window: {}, document: {
+                    head: {
+                        querySelector: () => scripts[0],
+                        appendChild: script => scripts.push(script),
+                    },
+                    createElement: () => ({ dataset: {} }),
+                }});
+                const code = fs.readFileSync(process.argv[1], 'utf8');
+                vm.runInContext(code, context);
+                vm.runInContext(code, context);
+                assert.equal(scripts.length, 1);
+                assert.equal(scripts[0].src, '/_vercel/insights/script.js');
+                assert.equal(scripts[0].defer, true);
+                assert.equal(scripts[0].dataset.sdkn, '@vercel/analytics');
+                assert.equal(typeof context.window.va, 'function');
+            ''', str(bundle)], check=True, capture_output=True, text=True)
+            for deployment in ('', 'preview', 'development'):
+                self.build(root, deployment=deployment)
+                self.assertFalse(list(root.glob('assets/analytics-*.js')))
+                for file in root.rglob('*.html'):
+                    self.assertNotIn('/assets/analytics-', file.read_text())
 
     def test_korean_pages_and_internal_links(self):
         with tempfile.TemporaryDirectory() as folder:

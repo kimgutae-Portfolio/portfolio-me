@@ -1,0 +1,16 @@
+{
+  "name": "machinowebs-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "마치노웹 업무 시스템 개발 사이트",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "test": "python3 -m unittest discover -s tests"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

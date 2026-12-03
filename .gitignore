@@ -1,0 +1,7 @@
+# 영업 리스트 (공개 사이트에 배포되지 않도록)
+sales/
+
+# Local dependencies and generated build files
+node_modules/
+dist/
+__pycache__/

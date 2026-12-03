@@ -8,6 +8,7 @@ import hashlib
 import os
 import re
 import shutil
+import subprocess
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +49,19 @@ def build(output):
     if output.exists():
         shutil.rmtree(output)
     output.mkdir(parents=True)
+
+    # Keep local development and preview visits out of production analytics.
+    analytics_script = ''
+    if os.environ.get('VERCEL_ENV') == 'production':
+        bundle = subprocess.run(
+            ['node', str(ROOT / 'scripts/build-analytics.mjs')],
+            cwd=ROOT, check=True, capture_output=True,
+        ).stdout
+        digest = hashlib.sha256(bundle).hexdigest()[:12]
+        public = Path('assets') / f'analytics-{digest}.js'
+        (output / public).parent.mkdir(parents=True, exist_ok=True)
+        (output / public).write_bytes(bundle)
+        analytics_script = f'  <script defer src="/{public.as_posix()}"></script>\n'
 
     # Copy only public assets, excluding research and old brand artwork.
     assets = ASSETS
@@ -102,6 +116,8 @@ def build(output):
             digest = hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
             return match[1] + match[2] + '?v=' + digest + match[3]
         text = re.sub(r'((?:href|src)=")(/[^"?]+\.(?:css|js))(")', versioned_asset, text)
+        if analytics_script:
+            text = text.replace('</body>', analytics_script + '</body>')
         target = output / page
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text)
