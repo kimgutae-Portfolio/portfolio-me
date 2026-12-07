@@ -1,4 +1,4 @@
-/* Email is the main inquiry route; LINE remains an optional contact method. */
+/* All inquiry buttons use email, including the full-width mobile action. */
 .button.button-email {
   background: #214b34;
   color: #fff;
@@ -39,27 +39,12 @@
   background: #fff;
 }
 
-.contact-btn.contact-btn-line,
-.button.button-line {
-  background: #06c755;
-  color: #063b1d;
-  padding-inline: 24px;
-  font-weight: 650;
-}
-
-.contact-btn.contact-btn-line:hover,
-.button.button-line:hover {
-  background: #05b24c;
-}
-
 .button.button-email,
-.button.button-line,
 .contact-btn {
   min-height: 48px;
 }
 
 .button.button-email:focus-visible,
-.button.button-line:focus-visible,
 .contact-btn:focus-visible {
   outline: 2px solid #b47c48;
   outline-offset: 4px;
@@ -146,8 +131,7 @@
     inset: auto 0 0;
     z-index: 60;
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 10px;
+    grid-template-columns: 1fr;
     padding: 10px max(16px, env(safe-area-inset-right, 0px))
       calc(10px + env(safe-area-inset-bottom, 0px))
       max(16px, env(safe-area-inset-left, 0px));
@@ -182,16 +166,6 @@
   .mobile-contact-email:hover,
   .mobile-contact-email:active {
     background: #173c28;
-  }
-
-  .mobile-contact-line {
-    background: #06c755;
-    color: #063b1d;
-  }
-
-  .mobile-contact-line:hover,
-  .mobile-contact-line:active {
-    background: #05b24c;
   }
 
   .mobile-contact-cta a:focus-visible {
