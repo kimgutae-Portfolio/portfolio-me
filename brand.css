@@ -1,0 +1,158 @@
+/* Shared KGT palette, navigation and accessible controls. */
+.kgt {
+  --home-bg: #fff;
+  --home-paper: #fff;
+  --home-ink: #103935;
+  --home-muted: #405e59;
+  --home-green: #007663;
+  --home-deep: #00483e;
+  --home-border: #d2ded2;
+  --home-mint: #def9ee;
+  --home-cream: #f5efe1;
+  --home-focus: #9b531f;
+  background: var(--home-bg);
+  color: var(--home-ink);
+}
+
+.kgt :is(a, summary, button):focus-visible {
+  outline: 2px solid var(--home-focus);
+  outline-offset: 3px;
+}
+
+.home-skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  transform: translateY(-160%);
+  padding: 10px 16px;
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+.home-skip:focus { transform: none; }
+
+.kgt .site-nav {
+  height: 76px;
+  padding-inline: max(clamp(20px, 5vw, 72px), calc((100% - 1240px) / 2));
+  background: var(--home-bg);
+  border-color: var(--home-border);
+}
+.kgt .logo span { letter-spacing: .03em; }
+.kgt .site-nav ul { gap: clamp(12px, 2vw, 30px); }
+.kgt .site-nav li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--home-ink);
+  font-size: 13px;
+}
+.kgt .site-nav li:last-child a {
+  padding-inline: 18px;
+  background: var(--home-green);
+  color: white;
+  border-radius: 40px;
+}
+.kgt .site-nav li:last-child a:hover { background: var(--home-deep); }
+
+.home-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 24px;
+  padding: 15px 20px;
+  font-size: 12px;
+  color: var(--home-muted);
+}
+.home-footer a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.kgt .mobile-contact-email { background: var(--home-green); }
+
+@media (max-width: 820px) {
+  .kgt .site-nav { height: 68px; }
+  .kgt .site-nav ul li:first-child { display: list-item; }
+  .kgt .home-nav-secondary { display: none; }
+}
+@media (max-width: 600px) {
+  .kgt .site-nav { height: 62px; }
+  .kgt .site-nav ul { gap: 11px; }
+  .kgt .site-nav li a { font-size: 12px; }
+  .kgt .site-nav li:last-child a { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-mugi { animation: mugi-arrive .8s ease-out both; }
+  @keyframes mugi-arrive {
+    from { opacity: 0; transform: translate(-12%, 0) rotate(-6deg); }
+    40% { opacity: 1; transform: translate(-6%, -6%) rotate(3deg); }
+    70% { transform: translate(-2%, 0); }
+    85% { transform: translateY(-2%); }
+  }
+}
+
+/* Secondary page titles share the homepage marker and mascot. */
+.kgt {
+  --mint-wash: linear-gradient(115deg, #fff 8%, #edfff8 86%);
+  --marker: linear-gradient(transparent 71%, #ffe172 71% 94%, transparent 94%);
+  --card-mint: #ecfbf5;
+  --card-gold: #fff6da;
+  --card-blue: #eef5ff;
+  --card-peach: #fff0e9;
+}
+.kgt :is(.catalog-hero, .column-hero, .case-hero) {
+  background: var(--mint-wash);
+  border-bottom: 1px solid var(--home-border);
+}
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 3%;
+  container-type: inline-size;
+}
+.brand-title h1 {
+  margin: 0;
+  font-size: min(6.5cqw, 54px);
+  letter-spacing: -.04em;
+  line-height: 1.4;
+  font-weight: 780;
+  text-wrap: balance;
+}
+.brand-title h1 span { color: var(--home-green); background: var(--marker); }
+.brand-title img {
+  flex: none;
+  width: min(28%, 194px);
+  height: auto;
+  padding: 1%;
+  border-radius: 52% 42% 49% 38%;
+  background: radial-gradient(#0b937226 1px, transparent 1.5px) 0 0 / 14px 14px, #baf4df;
+}
+.kgt :is(.column-eyebrow, .catalog-hero .catalog-eyebrow, .eyebrow) {
+  color: var(--home-green);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .04em;
+  margin-bottom: 14px;
+}
+.kgt :is(.column-consult, .catalog-contact, .cta) {
+  background: var(--home-deep);
+  color: white;
+}
+.kgt :is(.column-consult, .catalog-contact, .cta) p {
+  color: #ddf8ef;
+  font-size: 14px;
+}
+.kgt :is(.column-consult, .catalog-contact, .cta) .button.button-email {
+  color: var(--home-deep);
+  background: white;
+  min-height: 50px;
+  font-size: 15px;
+  border-radius: 40px;
+}
+.kgt :is(.column-consult, .catalog-contact, .cta) .button.button-email:hover {
+  background: #ffe172;
+}
+.kgt :is(.column-email, .contact-address a) { color: white; }
+.kgt .mobile-contact-email:hover { background: var(--home-deep); }
+@media (max-width: 600px) {
+  .brand-title h1 { font-size: 7cqw; }
+  .kgt .home-footer { gap: 0 16px; }
+  .home-footer p { width: 100%; }
+}
