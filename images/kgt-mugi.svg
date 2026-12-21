@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 206" fill="none">
+  <title>書類を運ぶムギ</title>
+  <ellipse cx="114" cy="194" rx="75" ry="5" fill="#bee8d9"/>
+  <g stroke="#123934" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tail, with a little kink at the tip -->
+    <path fill="#fffdf5" d="M72 143C45 151 26 125 39 117C50 110 51 130 73 127Z"/>
+    <path d="M27 129q-4-6-2-12m-12 15-2-6" stroke-width="3.4"/>
+    <!-- A long running stride -->
+    <path fill="#fffdf5" d="M86 100C77 111 62 134 60 150L42 155C35 146 24 149 25 158C26 168 38 182 46 179L84 166Q98 172 116 165L151 182Q162 189 171 176C179 165 173 153 163 159L157 163L134 141Q133 112 114 98Z"/>
+    <path d="M60 150q0 6 5 9m51 6 5-5M32 168l5-3m129 14-4-4" stroke-width="3.4"/>
+    <!-- Knotted neckerchief -->
+    <path fill="#00b88b" d="M86 105C72 98 45 92 22 101L38 106L31 117C52 116 68 106 86 112Z"/>
+    <path fill="#00a77d" d="M75 94Q91 109 130 98L136 111Q95 126 70 105Z"/>
+    <!-- Head and swept-back ears -->
+    <path fill="#123934" d="M127 33C158 7 177 32 165 63L139 60Z"/>
+    <path fill="#fffdf5" d="M69 82C59 46 77 26 104 23Q96 18 101 14Q105 10 116 18Q120 8 126 12Q130 15 127 23C148 25 158 40 160 57C176 55 187 64 183 80C179 99 149 108 111 106C88 105 73 97 69 82Z"/>
+    <path fill="#123934" d="M87 36C70 23 54 41 37 47C17 53 36 83 55 83C74 83 76 58 87 36Z"/>
+    <path stroke="#46716a" stroke-width="3" d="M43 61q3 9 12 10"/>
+    <g fill="#123934" stroke="none">
+      <ellipse cx="114" cy="62" rx="4.1" ry="5.6"/>
+      <ellipse cx="146" cy="57" rx="3.8" ry="5.3"/>
+      <path d="M155 63C155 57 176 54 175 61Q174 68 167 71Q161 72 155 63Z"/>
+      <ellipse cx="101" cy="77" rx="9" ry="5" fill="#ffad87" transform="rotate(-9 101 77)"/>
+    </g>
+    <path d="M109 48l6-2m25-4 5 1M134 78q8 10 19 0" stroke-width="3.6"/>
+    <!-- Pencil tucked behind the ear -->
+    <g transform="rotate(-24 80 61)" stroke-width="3.6">
+      <path fill="#ffda52" d="M75 70V19L80 6L85 19V70Z"/>
+      <path fill="#fff4d5" d="M75 19L80 6L85 19Z"/>
+      <path fill="#ff9372" d="M75 61H85V69Q85 74 75 72Z"/>
+    </g>
+    <!-- Papers and file jacket -->
+    <g transform="rotate(9 158 139)" stroke-width="3.8">
+      <path fill="#ffdb56" d="M117 165L114 116H142L149 123H192L183 166Z"/>
+      <path fill="white" d="M131 156L128 111L184 102L189 149Z"/>
+      <path fill="#fff" d="M131 155L137 109L198 112L190 155Z"/>
+      <path d="M149 119h23m-24 7h36" stroke-width="3" stroke="#63aa97"/>
+      <path fill="#ffdb56" d="M117 166L132 132H204L186 166Z"/>
+      <path d="M176 141h13" stroke-width="3"/>
+    </g>
+    <path fill="#fffdf5" d="M97 125Q100 137 116 137C125 128 138 134 136 145C134 161 101 160 87 147"/>
+    <path d="M128 151l-1-5" stroke-width="3"/>
+    <path d="M194 88l11-7m-7 17 14-2" stroke="#00a77d" stroke-width="5"/>
+  </g>
+</svg>
