@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>あなたの会社の業務改善診断｜無料・登録不要｜KGT</title>
+  <meta name="description" content="Excelの集計、引き継ぎ、在庫管理など7つの質問から、まず見直したい作業と具体的な改善方法がわかります。無料・登録不要の中小企業向け業務改善診断です。">
+  <link rel="canonical" href="https://www.gutae.dev/diagnosis.html">
+  <meta property="og:title" content="あなたの会社の業務改善診断｜KGT">
+  <meta property="og:description" content="7つの質問から、日々の仕事で先に見直したい作業を見つけましょう。無料・登録不要。">
+  <meta property="og:url" content="https://www.gutae.dev/diagnosis.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://www.gutae.dev/images/kgt-diagnosis.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/service.css">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/diagnosis.css">
+  <script defer src="/diagnosis.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="kgt checkup">
+<a class="home-skip" href="#check">質問へ移動</a>
+<nav class="site-nav" aria-label="メインナビゲーション">
+  <a class="logo" href="/" aria-label="KGT ホーム">KGT<span> 業務システム開発</span></a>
+  <div class="nav-right"><ul>
+    <li><a href="/systems.html">システム一覧</a></li>
+    <li class="home-nav-secondary"><a href="/#process">導入の流れ</a></li>
+    <li class="home-nav-secondary"><a href="/#faq">よくある質問</a></li>
+    <li class="home-nav-secondary"><a href="/column.html">コラム</a></li>
+    <li><a href="/#contact">無料相談</a></li>
+  </ul></div>
+</nav>
+<main>
+  <div class="check-wrap">
+    <header class="check-intro">
+      <p class="kicker">全7問　／　無料・登録不要</p>
+      <h1>あなたの会社の<br><span>業務改善診断</span></h1>
+      <p>毎月の集計、担当者への確認、二度手間になっている入力。今の負担に合わせて、最初に見直す作業と具体的な一歩をご提案します。</p>
+      <div class="guide">
+        <img class="home-mugi" src="/images/kgt-mugi.svg" width="224" height="206" alt="">
+        <p>最近の仕事を思い出して、<br>近いものを選んでください。</p>
+      </div>
+    </header>
+    <div id="check" tabindex="-1">
+      <noscript>診断にはJavaScriptが必要です。<a href="/systems.html">業務改善の例を見る</a></noscript>
+      <form id="questions" hidden>
+        <div class="step-label"><span id="topic"></span><span id="count"></span></div>
+        <progress id="check-progress" aria-label="現在の質問" value="1" max="7"></progress>
+        <fieldset>
+          <legend id="prompt" tabindex="-1"></legend>
+          <p id="example"></p>
+          <div id="answers"></div>
+        </fieldset>
+        <div class="actions">
+          <button type="button" id="back">← 戻る</button>
+          <button class="primary" type="submit" id="next" disabled>次の質問へ →</button>
+        </div>
+      </form>
+      <div id="results" hidden>
+        <p class="kicker">業務改善診断の結果</p>
+        <h2 id="headline" tabindex="-1"></h2>
+        <p id="reason"></p>
+        <div id="plans"></div>
+        <div class="consult">
+          <h3>自社ではどう進める？</h3>
+          <p>ボタンを押すと相談メールの下書きが開きます。送信前に編集できます。</p>
+          <a id="mail" class="primary" href="mailto:info@gutae.dev">メールで無料相談 →</a>
+          <p>info@gutae.dev</p>
+        </div>
+        <div class="actions">
+          <button type="button" id="edit">回答を見直す</button>
+          <button type="button" id="restart">最初からやり直す</button>
+        </div>
+      </div>
+      <p class="privacy">診断はこのページ内で完結します。回答はサーバーに送信されず、ページを再読み込みすると消えます。</p>
+    </div>
+  </div>
+</main>
+<footer class="home-footer">
+  <p>© 2026 KGT · 大阪府堺市</p>
+  <a href="/">ホーム</a><a href="/systems.html">システム一覧</a><a href="/column.html">コラム</a>
+</footer>
+</body>
+</html>
